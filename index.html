@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CW Coach</title>
+<meta name="theme-color" content="#1b2c6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CW Coach">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231b2c6e'/><rect y='11' width='32' height='10' fill='%23f3eedf'/><rect x='4' y='13.5' width='9' height='5' rx='1.5' fill='%231b2c6e'/><rect x='16' y='13.5' width='3' height='5' rx='1.5' fill='%231b2c6e'/><rect x='22' y='13.5' width='6' height='5' rx='1.5' fill='%231b2c6e'/></svg>">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAHd0lEQVR42u2dS4wcRxmA66+qnul57Ox6vWsbJzjglwDHETJYzgE4kBwSgYgUBAKhSIAUBeHAAXHMAcgNDogDEhcOgCAE5QJYihRHiBBBpMSRIxuZIDB2Ntr4td7XPHu6u4rDWoDR7GbirVlver9Poz2N/vn/mm9rqqqruuWOu7+pAAahaQJADkAOQA5ADkAOQA5ADkAOQA5ADgDkAOQA5ADkAOQA5ADkAOSADUNEiSAH/O+XJMpor5RKc0kz8V4Z7bX2o/5cS9Nvcoz2ncT0Ul2P88lapsS3emahFVnj63HmlXiPHFvyR0QptdC2h/e0Hzo6d2Rv647JRETNN+3ZmfqzpydfODcRRy6yzrmR/NgIRxM2rRnOqyTVxx+YffT+S41KlqQ6zWWlL4kjlzk5cWrqe8/c1ezauJSPwg/T2HGMb2JzytFL9Xc/f/HxB2c7iWn3TObEe3Fecifdvuln+qP7lz+yt/Xcmclu3xjNgHTLjDOWOvb4A7Nf+eSly4sl75U1XsuN2YqIMtob7a8ulo/ub/7gkfN5LsxWtkif4TuJuWdP69H7L801I6v9atPXyLq55ei+wwufvffacseY0PMX5NiME9deqj9zdK5RyZyTtRc2tKh+Jg8fu1aOnPOCHAXHOanH+ZG9rSTVMkQ300v1vl3dPVNJP9Nhl8iQY9ONQzMn22rZ7m1JmouIf9v3507Gq/md25N+9vbvR44COKK0vMNldeUZkBYc75UW1e7p+ZYdcoCpRXUSfb1VstorJchRZKxxC+3o7Ew9HmKM6Z2UrJuZK5+/Epcj5xw9R7E7D6Ws9s+ensyGWPTMvKqW3fNnJptdy1R2q8xW/nRu4sSpqalGP81WVSTLpVHJ/v5W9Wd/3FmPc6ayW6XzKEfuyWfuevkfjenxNMvF+ZvmIc6rNJexSr7Uib79831LHWuNC355lmsrm3bk4duJfe7M5P5d3UPvbRutcifOK69ERMWRG6/l5y9XHv/pgdcu1BsVLrxtrWmLRNZ1++Z3p6Zmr5fHa9l4NRuruHLk01wuXo1/+eKuJ556/8xc3KjkOZfst+yWjuWOKUd+z1Tvzu2JiJprRv+6Ejc7tl7JrRnVZg42+7wLlj2UUhO1zHmZmSufv1JRXlnjy5HbVk+dl9GZgRzvDlZ+NcqRj0uZUkp5cV7lTthDCv/tRbwXxdEEUJxbAeQA5ADkAOQA5ABADkAOQA5ADkAOQA5ADkAOQA5ADgDkAOSAdWNFaARYRY40c7QCDJZjcqJCK8BAZPaN12kFoOcAxhzAbAUU6xyAHIAcgByAHIAcgBwAKuydfbxauXeVjOaGnLKelZibcwsbrciVBpDDe+Wcs1Yba5QfycMDnPNpmouI1rLe3MJGK2ilNyXVnL+gbvEuzN5aXa2Xlxe7y61E69APdRDlnS+V7PR0vZ+k3V5mhq5zQG4qaLSCVhpGDud8HNtWu/+TX7x84uTr84sdo7UP2maixHkfl+3Hj73v61++9+DeqWYzMUZuLTelVMBohaw0jBzeK2v1cit55Bu/eeGlC+ON2GgZTV+rvFfNdrJ759ivfvyFI4d3tzr9tf8P1sgtbLSCVRpQDl+plL50/Onfn/zbe3aMpanzamUo5IO3mFISWb3U7O3aMXby11+dHK+kmVtjqLV6bipotKJVGmYqmztfq5ZeeuWN51/85/T2etLPnffeK3/jb8DXjbD9NG/U44szC0//9kxcK+WrP3BmzdzCRitUpcHk8N7rkv3Lq28mSSYb9wgSF5XMn0/NuCxf4wmIQ+YWNloBKg28COa9V2rjb+E71EBwyNzCRitApayQAnIAcgByAHIAcgByAHIAcgByACAHIAfcBjluy/HrIT/0trytAJUGkyPL/ca3Vz7chw6TW9hoxag0gBwiojJ36MC0tVpt1H+V1pKl7oMHdujIuNWvUw+ZW9hoBag0mBxapN1O7vvE/g8d3Lm43CtFZtTtZYz007xajb740D1Zkq2xaWWY3MJGK0alAXsOlTtfiaMfPfnp7RPVa/NtEaW1jO7Vaveb7f73n3jw7g/sbHfTNQ5iDJNb2GjFqFSFPZqQ5268UXntr29954d/eOX0m91uKlrC7pla2XRrjT64b+pbj33s4U8dWl7qDVPhwNyUDxmtkJWGPNSU565WLYmWs+cuX73eMkYH35LtnK9Wog8f2l2rlpaWu8boW89NBY1W0EqDybGShFKqWoms1aM7JNjppnnu3mmFA3ILG62glQaT4z/JjW62J0qt57Tn/+UWNlqBK1WhTtmvP4mRzgw3bbTNXCnL54AcgByAHIAcgByAHIAcUCzsyuIrwAA56rUSrQCD5fjcY0/RCjAQGd/7NVoBBvcc4/UyrQCD5cgZkAJTWUAOQA5ADkAOQA5ADkAOQA5ADgDkAOQA5ADkAOQA5ADkAOQA5ADkAEAOQA5ADkAOQA5ADkAOQA5ADkAOQA6aAJADkAOQA5ADkAOQA5ADkAOQA5ADADkAOQA5ADkAOQA5ADkAOQA5ADkAkAOQA5ADkAOQA5ADkAOQA5ADtgz/BnMeALOZs0rQAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm practice instrument at the radio desk: encouraging, exact, never fussy.
+   IDEA: a Morse register's paper tape. Every element you key is inked on a moving strip, then graded letter by letter.
+   PICTURE: the live tape, your copied letters printed above the ink marks; results grade each letter on its own strip.
+   COLOUR+TYPE: white ground (night: deep slate), telegraph-ink blue, brass for the score; Barlow with IBM Plex Mono for Morse text.
+   LAYOUT: one phone column: drill, tape, copy, one big key button. Results and progress stack as calm sections. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1215);--ink:light-dark(#13171b,#eaeef2);--muted:light-dark(#59616a,#9aa4ae);
+--line:light-dark(#e1e4e8,#262d34);--card:light-dark(#f6f7f8,#151a1f);--paper:light-dark(#f3eedf,#1a2027);
+--tinta:light-dark(#1b2c6e,#b4c4ff);--tinta2:light-dark(#5568b0,#7d92e3);--brass:light-dark(#a87b06,#e2b23c);
+--good:light-dark(#13744a,#4fce8d);--ok:light-dark(#a86200,#f2b14b);--bad:light-dark(#bf342d,#ff7d72);
+--btn:light-dark(#1b2c6e,#b4c4ff);--btnink:light-dark(#ffffff,#0b0f13);--stop:light-dark(#bf342d,#ff7d72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--tinta2);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:10px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 12px}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+.sig{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.led{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .04s}
+.led.on{background:var(--brass);box-shadow:0 0 0 5px color-mix(in srgb,var(--brass) 28%,transparent)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 16px}
+.tabs button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:600;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+h2{font-size:22px;line-height:1.15;margin:0 0 8px}
+h3{font-size:18px;line-height:1.2;margin:22px 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--btn);color:var(--btnink);border-color:transparent}
+.btn[disabled]{opacity:.45;cursor:default}
+select,input[type=text],input[type=number],textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.drillhead{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.target{font:600 22px/1.45 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.05em;margin:12px 2px 6px;word-spacing:.35em;overflow-wrap:anywhere}
+.target.free{font:500 17px/1.45 Barlow,system-ui,sans-serif;letter-spacing:0;word-spacing:0;color:var(--muted)}
+.ps{text-decoration:overline}
+.prog{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--tinta2);transition:width .2s}
+.tape{position:relative;height:136px;border-radius:12px;background:var(--paper);margin:14px 0 10px;overflow:hidden;border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.tape canvas{position:absolute;inset:0;width:100%;height:100%}
+.tape .hint{position:absolute;left:14px;right:14px;bottom:12px;font-size:14px;color:var(--muted);pointer-events:none}
+.copy{font:600 24px/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;min-height:2.9em;letter-spacing:.04em;overflow-wrap:anywhere;padding:2px}
+.q-ok{color:var(--ok);text-decoration:underline dotted;text-underline-offset:5px}
+.q-bad{color:var(--bad);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.livestats{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:2px 0 14px}
+.livestats b{color:var(--ink);font-weight:600}
+.key{width:100%;min-height:66px;border-radius:999px;border:0;background:var(--btn);color:var(--btnink);font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center;gap:12px}
+.key.live{background:var(--stop)}
+.key .dot{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.9}
+.alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.alt .btn{justify-content:center}
+.notice{border-left:4px solid var(--tinta2);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
+.notice ol{margin:6px 0 0;padding-left:20px}
+.notice li{margin:3px 0}
+/* results */
+.res-top{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:132px;height:132px}
+.grade{font-size:28px;line-height:1.05;font-weight:700}
+.meta{color:var(--muted);font-size:15px;margin-top:4px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);margin-top:6px}
+.wins{margin:16px 0 0;padding:0;list-style:none}
+.wins li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;margin:6px 0}
+.wins svg{width:20px;height:20px;margin-top:2px;color:var(--good)}
+.focus{margin:14px 0;border-radius:14px;padding:14px;background:color-mix(in srgb,var(--brass) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--brass) 40%,transparent)}
+.focus .lab{font-size:14px;font-weight:700;color:var(--brass)}
+.focus p{margin:4px 0 10px}
+.metric{padding:12px 0;border-top:1px solid var(--line)}
+.metric:first-child{border-top:0}
+.metric .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.metric .name{font-weight:700}
+.metric .val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric .val small{color:var(--muted);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:8px;margin:7px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px}
+.metric p{margin:0;font-size:15px}
+.metric .tip{color:var(--muted)}
+.letters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.word{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.lt{min-width:38px;min-height:48px;padding:4px 6px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font:600 22px/1 "IBM Plex Mono",ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lt i{display:block;width:100%;height:4px;border-radius:3px;background:var(--good)}
+.lt.ok i{background:var(--ok)}.lt.bad i{background:var(--bad)}.lt.bad{color:var(--bad)}
+.lt[aria-pressed=true]{border-color:var(--tinta2);box-shadow:0 0 0 2px var(--tinta2) inset}
+.detail{margin-top:12px}
+.mtape{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.mtape .strip{position:relative;height:22px;background:var(--paper);border-radius:6px;overflow:hidden}
+.mtape .strip b{position:absolute;top:5px;height:12px;border-radius:3px;background:var(--tinta)}
+.mtape .strip b.g{background:none;border:2px dashed var(--muted);top:4px;height:14px}
+.nums{font-size:15px;font-variant-numeric:tabular-nums}
+.heard{font:600 18px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+/* progress */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.tile b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted)}
+.fig{position:relative;height:230px;margin:6px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hist{list-style:none;margin:0;padding:0}
+.hist li button{width:100%;min-height:52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px}
+.hist .sc{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.empty{padding:22px 4px;color:var(--muted)}
+/* setup */
+.field{margin:14px 0}
+.field>label,.field>.lab{display:block;font-weight:600;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.range{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center}
+.range output{font-weight:700;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--tinta)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--tinta)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.steps{margin:6px 0 0;padding-left:22px}
+.steps li{margin:6px 0}
+a{color:var(--tinta2);text-underline-offset:3px}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media (max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.res-top{grid-template-columns:110px minmax(0,1fr)}.ring{width:110px;height:110px}.grade{font-size:24px}.target{font-size:20px}.copy{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>CW Coach</h1>
+    <div class="sig" aria-live="polite"><span id="sigtxt">Mic off</span><span class="led" id="led" aria-hidden="true"></span></div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="practice" aria-selected="true">Practice</button>
+    <button role="tab" data-v="progress" aria-selected="false">Progress</button>
+    <button role="tab" data-v="setup" aria-selected="false">Setup</button>
+  </nav>
+
+  <!-- PRACTICE -->
+  <section id="v-practice">
+    <div class="drillhead">
+      <select id="drillType" aria-label="Drill type">
+        <option value="words">Ham words</option>
+        <option value="qso">QSO phrases</option>
+        <option value="calls">Callsigns</option>
+        <option value="letters">Mixed letters</option>
+        <option value="koch">Koch lesson</option>
+        <option value="numbers">Numbers</option>
+        <option value="spacing">Spacing drill</option>
+        <option value="rhythm">Rhythm drill</option>
+        <option value="steady">Steady runs</option>
+        <option value="custom">My own text</option>
+        <option value="free">Free sending (no target)</option>
+      </select>
+      <button class="btn" id="newDrill" aria-label="New drill text">New</button>
+      <button class="btn" id="hear" aria-label="Hear the drill">Hear it</button>
+    </div>
+    <div class="target" id="target"></div>
+    <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+    <div class="tape"><canvas id="tape"></canvas><div class="hint" id="tapehint">Your keying is inked here as you send.</div></div>
+    <div class="copy" id="copy" aria-live="polite"></div>
+    <div class="livestats"><span>Speed <b id="lsWpm">–</b></span><span>Pitch <b id="lsPitch">–</b></span><span>Signal <b id="lsSnr">–</b></span></div>
+    <button class="key" id="keyBtn"><span class="dot"></span><span id="keyTxt">Start listening</span></button>
+    <div class="alt">
+      <label class="btn" id="fileBtn" for="fileIn">Score a recording</label>
+      <button class="btn" id="demoBtn">Try a demo</button>
+    </div>
+    <input type="file" id="fileIn" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm,.3gp" hidden>
+    <div class="notice" id="claudeNote" hidden>
+      <b>Inside Claude, record and upload.</b> Claude's app pages can't use the microphone, so here you score a recording:
+      <ol>
+        <li>Start your phone's voice recorder, close to the 7300's speaker.</li>
+        <li>Send the drill above, then stop recording.</li>
+        <li>Tap <b>Score a recording</b> and pick the file. On iPhone, Voice Memos › ··· › Save to Files first.</li>
+      </ol>
+      <p class="small" style="margin:8px 0 0">For live listening, put the app online. It takes about 5 minutes, see <a href="#" id="goLiveLink">Setup › Go live</a>.</p>
+    </div>
+    <div class="notice" id="micNote" hidden></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="v-results" hidden>
+    <div class="res-top">
+      <svg class="ring" id="ring" viewBox="0 0 132 132" role="img" aria-label="Score"></svg>
+      <div><div class="grade" id="grade"></div><div class="meta" id="resMeta"></div><span class="badge" id="resBadge" hidden></span></div>
+    </div>
+    <ul class="wins" id="wins"></ul>
+    <div class="focus" id="focus" hidden></div>
+    <h3>Your fist, by the numbers</h3>
+    <div id="metrics"></div>
+    <h3 id="ltHead">Letter by letter</h3>
+    <p class="small muted" style="margin:-4px 0 8px">Tap a letter to see its timing against the ideal.</p>
+    <div class="letters" id="letters"></div>
+    <div class="detail card" id="detail" hidden></div>
+    <div class="field" id="heardWrap"><div class="lab small muted">What a listener would copy</div><div class="heard" id="heard"></div></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="again">Same text again</button>
+      <button class="btn" id="nextDrill">Next drill</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="v-progress" hidden>
+    <div class="tiles" id="tiles"></div>
+    <div class="focus" id="habit" hidden></div>
+    <div class="notice" id="levelup" hidden></div>
+    <h3>Score and speed over time</h3>
+    <div class="fig"><svg id="chart" role="img" aria-label="Score and speed by session"></svg></div>
+    <h3>Sessions</h3>
+    <ul class="hist" id="hist"></ul>
+    <h3>Your data</h3>
+    <p class="small muted" id="storeNote" style="margin:0 0 8px"></p>
+    <div class="row">
+      <button class="btn" id="copySum">Copy summary for Claude</button>
+      <button class="btn" id="exportBtn">Export backup</button>
+      <label class="btn" for="importIn">Import backup</label>
+      <input type="file" id="importIn" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="v-setup" hidden>
+    <div class="field"><span class="lab">Your key</span>
+      <div class="seg" id="keySeg"><button data-k="paddle">Paddles (keyer)</button><button data-k="straight">Straight key</button></div>
+      <p class="small muted" id="keyHelp" style="margin:6px 0 0"></p>
+    </div>
+    <div class="field"><label for="wpm">Target speed (WPM)</label>
+      <div class="range"><input type="range" id="wpm" min="5" max="40" step="1"><output id="wpmOut"></output></div>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="farn"> Extra spacing (Farnsworth)</label>
+      <div class="range" id="farnRow"><input type="range" id="eff" min="3" max="30" step="1" aria-label="Effective speed"><output id="effOut"></output></div>
+      <p class="small muted" style="margin:2px 0 0">Letters at full speed, longer gaps between them. Scoring then expects those longer gaps.</p>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="groups">Groups per drill</label><input type="number" id="groups" min="2" max="12" inputmode="numeric"></div>
+      <div class="field"><label for="autoStop">Auto-finish after silence</label>
+        <select id="autoStop"><option value="3">3 s</option><option value="5">5 s</option><option value="6">6 s</option><option value="8">8 s</option><option value="12">12 s</option><option value="0">Never</option></select></div>
+    </div>
+    <div class="field"><label for="koch">Koch lesson</label>
+      <div class="range"><input type="range" id="koch" min="1" max="40" step="1"><output id="kochOut"></output></div>
+      <p class="small muted" style="margin:0" id="kochSet"></p>
+    </div>
+    <h3>QSO drill details</h3>
+    <div class="grid2">
+      <div class="field"><label for="call">Callsign</label><input type="text" id="call" autocomplete="off" autocapitalize="characters" placeholder="e.g. VK2XYZ"></div>
+      <div class="field"><label for="opname">Name</label><input type="text" id="opname" autocomplete="off" autocapitalize="characters" placeholder="e.g. BOB"></div>
+      <div class="field"><label for="qth">QTH</label><input type="text" id="qth" autocomplete="off" autocapitalize="characters" placeholder="e.g. SYDNEY"></div>
+      <div class="field"><label for="rig">Rig</label><input type="text" id="rig" autocomplete="off" autocapitalize="characters" placeholder="e.g. IC7300"></div>
+    </div>
+    <div class="field"><label for="custom">My own text</label><textarea id="custom" autocapitalize="characters" spellcheck="false"></textarea></div>
+    <div class="field"><span class="lab">Pitch</span>
+      <div class="row"><span id="pitchTxt" class="muted"></span><button class="btn" id="retune">Re-detect</button></div>
+    </div>
+
+    <h3 id="golive">Go live on your phone</h3>
+    <div class="card" id="liveCard">
+      <p style="margin:0 0 6px">Live listening needs the app running in your phone's browser, not inside Claude. GitHub Pages hosts it free:</p>
+      <ol class="steps">
+        <li>Download <b>index.html</b> (the app file from your Claude chat). Keep that name.</li>
+        <li>On <b>github.com</b>, sign in, then tap <b>+ › New repository</b>. Name it <code>cw-coach</code>, make it <b>Public</b>, then tap <b>Create</b>.</li>
+        <li>Tap <b>uploading an existing file</b>, pick index.html, then tap <b>Commit changes</b>.</li>
+        <li>Go to <b>Settings › Pages</b>, set Branch to <b>main</b>, then tap <b>Save</b>.</li>
+        <li>After about a minute, open <code>https://YOUR-NAME.github.io/cw-coach/</code>. Allow the microphone, then tap <b>Add to Home Screen</b>.</li>
+      </ol>
+    </div>
+    <h3>Setting up the phone and 7300</h3>
+    <ol class="steps">
+      <li><b>BK-IN off</b> in CW mode. The key then just sounds the sidetone, which is perfect for drills.</li>
+      <li>Sidetone volume: <b>MENU › KEYER › EDIT/SET › CW-KEY SET › Side Tone Level</b>. Set it so the tone is clearly audible.</li>
+      <li>Paddles: in the same menu, set <b>Key Type</b> to Paddle. A <b>Dot/Dash Ratio</b> of 1:1:3.0 is the standard.</li>
+      <li>Pick a quiet frequency, so other stations aren't mistaken for your sending.</li>
+      <li>Prop the phone 20–30 cm from the speaker, mic facing it, in a quiet room. The pitch is found automatically.</li>
+    </ol>
+    <h3>Data</h3>
+    <button class="btn" id="resetBtn">Delete all sessions</button>
+    <div class="notice" id="resetConfirm" hidden>Delete every saved session? This can't be undone.
+      <div class="row" style="margin-top:8px"><button class="btn" id="resetYes">Delete</button><button class="btn" id="resetNo">Keep them</button></div></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>/* CW Coach engine: tone detection, keying timing, decoding, scoring, drills.
+   Pure JS — runs in the browser page, inside an AudioWorklet (ToneDSP only) and in Node for tests. */
+(function (root) {
+'use strict';
+
+// ---------------------------------------------------------------- Morse tables
+const CODE = {
+  A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',
+  N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+  '0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.',
+  '.':'.-.-.-',',':'--..--','?':'..--..',"'":'.----.','!':'-.-.--','/':'-..-.',')':'-.--.-',':':'---...',
+  ';':'-.-.-.','-':'-....-','"':'.-..-.','@':'.--.-.'
+};
+const PROSIGN = {'<AR>':'.-.-.','<BT>':'-...-','<SK>':'...-.-','<KN>':'-.--.','<BK>':'-...-.-','<AS>':'.-...','<HH>':'........'};
+const ALIAS = {'+':'<AR>','=':'<BT>','(':'<KN>','&':'<AS>'};
+const REV = {};
+for (const [k, v] of Object.entries(CODE)) REV[v] = k;
+for (const [k, v] of Object.entries(PROSIGN)) REV[v] = k;
+
+function codeOf(tok) { return CODE[tok] || PROSIGN[tok] || null; }
+function decodeCode(code) {
+  if (REV[code]) return REV[code];
+  if (/^\.{6,}$/.test(code)) return '<HH>';
+  return null;
+}
+function tokenize(text) {
+  const out = [];
+  const s = String(text || '').toUpperCase();
+  const re = /<[A-Z]{2,3}>|\s+|./g;
+  let m;
+  while ((m = re.exec(s))) {
+    let t = m[0];
+    if (/^\s+$/.test(t)) { if (out.length && out[out.length - 1] !== ' ') out.push(' '); continue; }
+    t = ALIAS[t] || t;
+    if (codeOf(t)) out.push(t);
+  }
+  while (out.length && out[out.length - 1] === ' ') out.pop();
+  return out;
+}
+function bodyUnits(code) { let u = code.length - 1; for (const c of code) u += c === '.' ? 1 : 3; return u; }
+
+// Ideal letter/word gaps in units of the character-speed dit (ARRL Farnsworth standard).
+function idealGaps(cfg) {
+  const c = +cfg.wpm, s = +cfg.effWpm;
+  if (!cfg.farnsworth || !s || s >= c) return { C: 3, W: 7 };
+  const ta = (60 * c - 37.2 * s) / (s * c), u = 1.2 / c;
+  return { C: (3 * ta / 19) / u, W: (7 * ta / 19) / u };
+}
+function gapBounds(g) { return g.C === 3 ? [2, 5] : [Math.sqrt(g.C), Math.sqrt(g.C * g.W)]; }
+
+// ---------------------------------------------------------------- small maths
+function sorted(a) { return a.slice().sort((x, y) => x - y); }
+function quantile(a, q) {
+  if (!a.length) return NaN;
+  const s = sorted(a), p = (s.length - 1) * q, i = Math.floor(p), f = p - i;
+  return i + 1 < s.length ? s[i] * (1 - f) + s[i + 1] * f : s[i];
+}
+function median(a) { return quantile(a, 0.5); }
+function robustCV(a) {
+  if (a.length < 3) return NaN;
+  const m = median(a);
+  return 1.4826 * median(a.map(v => Math.abs(v - m))) / m;
+}
+function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+function lev(a, b) {
+  const n = a.length, m = b.length;
+  if (!n) return m; if (!m) return n;
+  let prev = new Array(m + 1), cur = new Array(m + 1);
+  for (let j = 0; j <= m; j++) prev[j] = j;
+  for (let i = 1; i <= n; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= m; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    [prev, cur] = [cur, prev];
+  }
+  return prev[m];
+}
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0; let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function gauss(rng) { let u = 0, v = 0; while (!u) u = rng(); while (!v) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+// ---------------------------------------------------------------- DSP
+// Two cascaded band-pass biquads around the sidetone pitch, plus a raw (DC-blocked) path.
+// Emits one amplitude-envelope pair [band, raw] per block. Everything is linear in amplitude,
+// so a 50% threshold gives unbiased key-down/key-up times.
+class ToneDSP {
+  constructor(sr, freq, bs) {
+    this.sr = sr; this.bs = bs || 64; this.n = 0;
+    this.hx = 0; this.hy = 0; this.eb = 0; this.er = 0;
+    this.setFreq(freq || 600);
+  }
+  setFreq(f) {
+    this.f = f;
+    const w = 2 * Math.PI * f / this.sr, Q = 4, al = Math.sin(w) / (2 * Q), a0 = 1 + al;
+    this.b0 = al / a0; this.b2 = -al / a0; this.a1 = -2 * Math.cos(w) / a0; this.a2 = (1 - al) / a0;
+    this.x1 = 0; this.x2 = 0; this.y1 = 0; this.y2 = 0; this.u1 = 0; this.u2 = 0; this.v1 = 0; this.v2 = 0;
+    const tau = Math.max(0.0015, 2.2 / f);
+    this.k = 1 - Math.exp(-1 / (tau * this.sr));
+  }
+  run(x, out) {
+    const b0 = this.b0, b2 = this.b2, a1 = this.a1, a2 = this.a2, k = this.k, bs = this.bs;
+    let x1 = this.x1, x2 = this.x2, y1 = this.y1, y2 = this.y2, u1 = this.u1, u2 = this.u2, v1 = this.v1, v2 = this.v2;
+    let hx = this.hx, hy = this.hy, eb = this.eb, er = this.er, n = this.n;
+    for (let i = 0; i < x.length; i++) {
+      const s = x[i];
+      const h = s - hx + 0.995 * hy; hx = s; hy = h;
+      const y = b0 * h + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = h; y2 = y1; y1 = y;
+      const v = b0 * y + b2 * u2 - a1 * v1 - a2 * v2; u2 = u1; u1 = y; v2 = v1; v1 = v;
+      eb += k * ((v < 0 ? -v : v) - eb);
+      er += k * ((h < 0 ? -h : h) - er);
+      if (++n === bs) { n = 0; out.push(eb, er); }
+    }
+    this.x1 = x1; this.x2 = x2; this.y1 = y1; this.y2 = y2; this.u1 = u1; this.u2 = u2; this.v1 = v1; this.v2 = v2;
+    this.hx = hx; this.hy = hy; this.eb = eb < 1e-20 ? 0 : eb; this.er = er < 1e-20 ? 0 : er; this.n = n;
+  }
+}
+
+// Turns the band envelope into key-down / key-up marks with sub-block interpolation.
+class KeyDetector {
+  constructor(o) {
+    o = o || {};
+    this.dt = o.blockDur;
+    this.peak = o.peak || 0;
+    this.noise = o.noise || 1e-5;
+    this.onMark = o.onMark || function () {};
+    this.minMark = 0.010; this.minGap = 0.008;
+    this.t = 0; this.on = false; this.tOn = 0; this.lastT = 0; this.lastV = 0;
+    this.pending = null; this.plateau = []; this.under = 0; this.idle = 0; this.lastMarkEnd = -1;
+    this.level = 0; this.purity = 0;
+  }
+  interp(thr, v, t) {
+    const v0 = this.lastV, t0 = this.lastT;
+    if (v === v0) return t;
+    return t0 + clamp((thr - v0) / (v - v0), 0, 1) * (t - t0);
+  }
+  push(vb, vr) {
+    const t = (this.t += this.dt);
+    const pur = vb / (vr + 1e-12);
+    this.level = vb; this.purity = pur;
+    const tonal = pur > 0.45 && vb > this.noise * 8;
+    if (!this.on) {
+      // (re)acquire the tone level when a clear tone sits below the current threshold
+      if (tonal && vb < 0.55 * this.peak) { this.under += this.dt; if (this.under > 0.04) { this.peak = vb; this.under = 0; } }
+      else if (tonal && this.peak <= 0) { this.under += this.dt; if (this.under > 0.004) { this.peak = vb; this.under = 0; } }
+      else this.under = 0;
+      if (this.peak > 0 && vb > 0.55 * this.peak && pur > 0.25 && vb > this.noise * 4) {
+        this.on = true; this.tOn = this.interp(0.55 * this.peak, vb, t); this.plateau = [vb];
+      } else {
+        if (vb < this.noise) this.noise += 0.05 * (vb - this.noise);
+        else if (this.peak <= 0 || vb < 0.2 * this.peak) this.noise += 0.002 * (vb - this.noise);
+        this.idle += this.dt;
+        if (this.idle > 1.5 && this.peak > this.noise * 6) this.peak *= Math.exp(-this.dt / 3);
+      }
+    } else {
+      this.idle = 0;
+      if (vb < 0.45 * this.peak) {
+        const tc = this.interp(0.45 * this.peak, vb, t);
+        this.on = false;
+        const p = this.plateau, n = p.length;
+        if (n >= 3) {
+          const mid = sorted(p.slice(Math.floor(n * 0.2), Math.max(Math.floor(n * 0.2) + 1, Math.ceil(n * 0.8))));
+          this.peak += 0.3 * (mid[mid.length >> 1] - this.peak);
+        }
+        this.addMark(this.tOn, tc);
+      } else if (this.plateau.length < 4000) this.plateau.push(vb);
+    }
+    this.lastT = t; this.lastV = vb;
+    if (this.pending && !this.on && t - this.pending.off > this.minGap) this.flush();
+  }
+  addMark(on, off) {
+    if (this.pending && on - this.pending.off < this.minGap) { this.pending.off = off; return; }
+    if (this.pending) this.flush();
+    this.pending = { on, off };
+  }
+  flush() {
+    const p = this.pending; this.pending = null;
+    if (p && p.off - p.on >= this.minMark) { this.lastMarkEnd = p.off; this.onMark(p); }
+  }
+  finish() { if (this.pending && !this.on) this.flush(); this.pending = null; }
+  get snr() { return this.noise > 0 ? this.peak / this.noise : 0; }
+}
+
+// ---------------------------------------------------------------- pitch finding
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang), h = len >> 1;
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < h; k++) {
+        const a = i + k, b = a + h;
+        const tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+        const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+      }
+    }
+  }
+}
+// power: linear power per bin. Returns strongest narrow peak 250–1500 Hz with its prominence (dB).
+function peakFromPower(power, binHz, fmin, fmax) {
+  const k0 = Math.max(2, Math.ceil((fmin || 250) / binHz)), k1 = Math.min(power.length - 2, Math.floor((fmax || 1500) / binHz));
+  let best = -1, bk = -1;
+  for (let k = k0; k <= k1; k++) if (power[k] > best) { best = power[k]; bk = k; }
+  if (bk < 0 || best <= 0) return null;
+  const band = []; for (let k = k0; k <= k1; k++) band.push(power[k]);
+  const med = median(band) || 1e-30;
+  const l = Math.log(power[bk - 1] + 1e-30), c = Math.log(best + 1e-30), r = Math.log(power[bk + 1] + 1e-30);
+  const den = l - 2 * c + r, off = den ? clamp(0.5 * (l - r) / den, -0.5, 0.5) : 0;
+  return { freq: (bk + off) * binHz, prominence: 10 * Math.log10(best / med), level: best };
+}
+function detectPitch(x, sr) {
+  const N = 4096, hop = 2048, frames = [];
+  for (let s = 0; s + N <= x.length; s += hop) { let e = 0; for (let i = s; i < s + N; i += 4) e += x[i] * x[i]; frames.push([e, s]); }
+  if (!frames.length) return null;
+  const thr = quantile(frames.map(f => f[0]), 0.7);
+  const win = new Float64Array(N); for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+  const acc = new Float64Array(N / 2), re = new Float64Array(N), im = new Float64Array(N);
+  let used = 0;
+  for (const [e, s] of frames) {
+    if (e < thr || e <= 0) continue;
+    for (let i = 0; i < N; i++) { re[i] = x[s + i] * win[i]; im[i] = 0; }
+    fft(re, im);
+    for (let k = 0; k < N / 2; k++) acc[k] += re[k] * re[k] + im[k] * im[k];
+    if (++used >= 240) break;
+  }
+  return peakFromPower(acc, sr / N);
+}
+
+// Whole-file path (uploads, demo, tests): samples -> marks.
+function marksFromSamples(x, sr, freqHint) {
+  const pk = detectPitch(x, sr);
+  const freq = pk && pk.prominence > 12 ? pk.freq : (freqHint || 600);
+  const dsp = new ToneDSP(sr, freq, 64), env = [];
+  const CH = 8192;
+  for (let i = 0; i < x.length; i += CH) dsp.run(x.subarray ? x.subarray(i, Math.min(x.length, i + CH)) : x.slice(i, i + CH), env);
+  // level estimates from the envelope itself
+  const vb = [], tonal = [];
+  for (let i = 0; i < env.length; i += 2) { vb.push(env[i]); if (env[i] / (env[i + 1] + 1e-12) > 0.5) tonal.push(env[i]); }
+  const noise = Math.max(1e-7, quantile(vb, 0.15));
+  const peak = tonal.length > 20 ? quantile(tonal, 0.9) : 0;
+  const marks = [];
+  const det = new KeyDetector({ blockDur: 64 / sr, peak, noise, onMark: m => marks.push(m) });
+  for (let i = 0; i < env.length; i += 2) det.push(env[i], env[i + 1]);
+  det.finish();
+  return { marks, freq, snrDb: 20 * Math.log10(Math.max(1, det.snr)), pitch: pk };
+}
+
+// ---------------------------------------------------------------- live decoder
+class StreamDecoder {
+  constructor(cfg, onChange) {
+    this.cfg = cfg; this.g = idealGaps(cfg); this.b = gapBounds(this.g);
+    const u = 1.2 / (cfg.wpm || 18);
+    this.dit = u; this.dah = 3 * u; this.hist = [];
+    this.out = []; this.cur = null; this.lastOff = null; this.spaced = true; this.gapBefore = null;
+    this.onChange = onChange || function () {};
+  }
+  unit() { return Math.sqrt(this.dit * this.dah / 3); }
+  wpm() { return 1.2 / this.unit(); }
+  recluster() {
+    if (this.hist.length < 6) return;
+    const km = twoMeans(this.hist);
+    if (km) { this.dit += 0.5 * (km.dit - this.dit); this.dah += 0.5 * (km.dah - this.dah); }
+  }
+  keepSane() {
+    const r = this.dah / this.dit;
+    if (r < 2 || r > 5) { const gm = Math.sqrt(this.dit * this.dah), rr = clamp(r, 2, 5); this.dit = gm / Math.sqrt(rr); this.dah = gm * Math.sqrt(rr); }
+  }
+  tick(now, busy) {
+    if (this.lastOff === null || busy) return;
+    const gu = (now - this.lastOff) / this.unit();
+    if (this.cur && gu >= this.b[0]) this.flushChar();
+    if (!this.spaced && gu >= this.b[1]) { this.out.push({ space: true }); this.spaced = true; this.onChange(); }
+  }
+  addMark(m) {
+    this.tick(m.on);
+    const d = m.off - m.on;
+    this.hist.push(d); if (this.hist.length > 24) this.hist.shift();
+    this.recluster();
+    const t = d > Math.sqrt(this.dit * this.dah) ? '-' : '.';
+    if (t === '.') this.dit += 0.15 * (clamp(d, 0.5 * this.dit, 2 * this.dit) - this.dit);
+    else this.dah += 0.15 * (clamp(d, 0.5 * this.dah, 2 * this.dah) - this.dah);
+    this.keepSane();
+    if (!this.cur) {
+      this.cur = { els: [], gaps: [], gapBefore: this.lastOff === null ? null : m.on - this.lastOff, start: m.on };
+    } else this.cur.gaps.push(m.on - this.lastOff);
+    this.cur.els.push({ t, d });
+    this.lastOff = m.off; this.spaced = false;
+    this.onChange(true);
+  }
+  flushChar() {
+    const c = this.cur; this.cur = null;
+    const code = c.els.map(e => e.t).join('');
+    const tok = decodeCode(code);
+    const u = this.unit();
+    let dev = 0;
+    for (const e of c.els) dev = Math.max(dev, Math.abs(Math.log(e.d / ((e.t === '.' ? 1 : 3) * u))));
+    for (const g of c.gaps) dev = Math.max(dev, Math.abs(Math.log(g / u)));
+    if (c.gapBefore != null) { const r = c.gapBefore / (this.g.C * u); if (r < 1 && c.gapBefore / u < this.b[1]) dev = Math.max(dev, -Math.log(r)); }
+    const q = !tok ? 'bad' : dev < Math.log(1.25) ? 'good' : dev < Math.log(1.6) ? 'ok' : 'bad';
+    this.out.push({ tok: tok || '*', code, q, start: c.start });
+    this.onChange();
+  }
+  text() { return this.out.map(o => o.space ? ' ' : o.tok).join(''); }
+  charCount() { return this.out.filter(o => !o.space).length + (this.cur ? 1 : 0); }
+}
+
+function twoMeans(ds) {
+  if (ds.length < 2) return null;
+  const L = ds.map(d => Math.log(d));
+  let lo = Math.min.apply(null, L), hi = Math.max.apply(null, L);
+  if (hi - lo < Math.log(1.6)) return null;
+  for (let it = 0; it < 40; it++) {
+    const mid = (lo + hi) / 2; let sl = 0, nl = 0, sh = 0, nh = 0;
+    for (const v of L) { if (v < mid) { sl += v; nl++; } else { sh += v; nh++; } }
+    if (!nl || !nh) return null;
+    const a = sl / nl, b = sh / nh;
+    if (Math.abs(a - lo) < 1e-9 && Math.abs(b - hi) < 1e-9) break;
+    lo = a; hi = b;
+  }
+  if (hi - lo < Math.log(1.7)) return null;
+  return { dit: Math.exp(lo), dah: Math.exp(hi), b: Math.exp((lo + hi) / 2) };
+}
+
+// ---------------------------------------------------------------- session analysis
+function expectedElements(tokens) {
+  const E = []; let ci = -1, afterSpace = false;
+  tokens.forEach((tok, ti) => {
+    if (tok === ' ') { afterSpace = true; return; }
+    const code = codeOf(tok); ci++;
+    for (let k = 0; k < code.length; k++) {
+      E.push({ t: code[k], ci, ti, k, gb: k ? 'intra' : (E.length === 0 ? 'none' : afterSpace ? 'word' : 'char') });
+    }
+    afterSpace = false;
+  });
+  return E;
+}
+
+function segmentFree(marks, types, u, b, pauseU) {
+  const chars = []; let cur = null;
+  for (let j = 0; j < marks.length; j++) {
+    if (!cur) { cur = { els: [j], gapBefore: null, gapType: 'none' }; continue; }
+    const g = marks[j].on - marks[j - 1].off, gu = g / u;
+    if (gu < b[0]) cur.els.push(j);
+    else { chars.push(cur); cur = { els: [j], gapBefore: g, gapType: gu < b[1] ? 'char' : gu < pauseU ? 'word' : 'pause' }; }
+  }
+  if (cur) chars.push(cur);
+  for (const c of chars) { c.code = c.els.map(j => types[j]).join(''); c.tok = decodeCode(c.code); }
+  return chars;
+}
+
+function align(E, ds, gaps, u, g) {
+  const M = E.length, N = ds.length, W1 = N + 1;
+  const INS = 3.5, DEL = 3.5, EDGE = 1.0;
+  const D = new Float64Array((M + 1) * W1), B = new Uint8Array((M + 1) * W1);
+  for (let j = 1; j <= N; j++) { D[j] = j * EDGE; B[j] = 3; }
+  for (let i = 1; i <= M; i++) { D[i * W1] = i * DEL; B[i * W1] = 2; }
+  const lds = ds.map(d => Math.log(d)), lu = Math.log(u);
+  for (let i = 1; i <= M; i++) {
+    const e = E[i - 1], lk = (e.t === '.' ? 0 : Math.log(3)) + lu;
+    const gk = e.gb === 'intra' ? 1 : e.gb === 'char' ? g.C : e.gb === 'word' ? g.W : 0;
+    const lg = gk ? Math.log(gk * u) : 0;
+    const insCost = i === M ? EDGE : INS;
+    for (let j = 1; j <= N; j++) {
+      const x = lds[j - 1] - lk;
+      let c = Math.min(12, x * x / 0.18);
+      if (gk && j > 1) {
+        let y = Math.log(gaps[j - 1]) - lg;
+        if (e.gb === 'word' && y > 0) y = 0;
+        if (e.gb === 'char' && y > 0) y *= 0.6;
+        c += 0.7 * Math.min(6, y * y / 0.405);
+      }
+      let best = D[(i - 1) * W1 + j - 1] + c, bp = 1;
+      const del = D[(i - 1) * W1 + j] + DEL; if (del < best) { best = del; bp = 2; }
+      const ins = D[i * W1 + j - 1] + insCost; if (ins < best) { best = ins; bp = 3; }
+      D[i * W1 + j] = best; B[i * W1 + j] = bp;
+    }
+  }
+  const mE = new Int32Array(M).fill(-1), mO = new Int32Array(N).fill(-1);
+  let i = M, j = N;
+  while (i > 0 || j > 0) {
+    const bp = B[i * W1 + j];
+    if (bp === 1) { mE[i - 1] = j - 1; mO[j - 1] = i - 1; i--; j--; }
+    else if (bp === 2) i--; else j--;
+  }
+  return { mE, mO };
+}
+
+// devScore: 100 inside tolerance, falling linearly (in log ratio) to 0 at the "zero" point.
+function devScore(meas, ideal, tolLo, zeroLo, tolHi, zeroHi) {
+  if (!isFinite(meas) || meas <= 0) return null;
+  const r = meas / ideal;
+  let dev, tol, zero;
+  if (r < 1) { dev = -Math.log(r); tol = -Math.log(1 - tolLo); zero = -Math.log(1 - zeroLo); }
+  else { dev = Math.log(r); tol = Math.log(1 + tolHi); zero = Math.log(1 + zeroHi); }
+  if (dev <= tol) return 100;
+  return Math.max(0, Math.round(100 * (1 - (dev - tol) / (zero - tol))));
+}
+function linScore(v, good, bad) { if (!isFinite(v)) return null; return v <= good ? 100 : v >= bad ? 0 : Math.round(100 * (bad - v) / (bad - good)); }
+function combine(parts) {
+  let s = 0, w = 0;
+  for (const [v, wt] of parts) if (v != null && isFinite(v)) { s += v * wt; w += wt; }
+  return w ? Math.round(s / w) : null;
+}
+
+const WEIGHTS = {
+  'paddle:drill': { acc: 0.35, rhythm: 0.05, letters: 0.30, words: 0.12, steady: 0.18 },
+  'paddle:free': { acc: 0.25, rhythm: 0.05, letters: 0.40, words: 0.12, steady: 0.18 },
+  'straight:drill': { acc: 0.25, rhythm: 0.25, letters: 0.20, words: 0.10, steady: 0.20 },
+  'straight:free': { acc: 0.15, rhythm: 0.30, letters: 0.25, words: 0.10, steady: 0.20 }
+};
+function gradeOf(s) {
+  if (s >= 95) return 'Machine-grade';
+  if (s >= 88) return 'Clean fist';
+  if (s >= 78) return 'Solid copy';
+  if (s >= 65) return 'Getting there';
+  return 'Building foundations';
+}
+
+function analyse(marksIn, cfg, targetTokens) {
+  cfg = Object.assign({ wpm: 18, keyType: 'paddle' }, cfg || {});
+  const g = idealGaps(cfg), b = gapBounds(g);
+  const drill = !!(targetTokens && targetTokens.some(t => t !== ' '));
+  let marks = (marksIn || []).filter(m => m.off > m.on).slice().sort((x, y) => x.on - y.on);
+  const res = { ok: false, mode: drill ? 'drill' : 'free', keyType: cfg.keyType, wpmTarget: +cfg.wpm, idealC: g.C, idealW: g.W };
+  if (marks.length < 4) { res.reason = 'few'; return res; }
+  const ds0 = marks.map(m => m.off - m.on), p30 = quantile(ds0, 0.3), heldLim = Math.max(1.5, 12 * p30);
+  res.held = ds0.filter(d => d > heldLim).length;
+  marks = marks.filter((m, i) => ds0[i] <= heldLim);
+  if (marks.length < 4) { res.reason = 'few'; return res; }
+  const ds = marks.map(m => m.off - m.on);
+  const gaps = marks.map((m, i) => i ? m.on - marks[i - 1].off : null);
+
+  // dit / dah classes
+  const km = twoMeans(ds);
+  let types;
+  if (km) types = ds.map(d => d > km.b ? '-' : '.');
+  else {
+    const md = median(ds), gs = gaps.filter(x => x != null), gq = gs.length ? quantile(gs, 0.25) : NaN;
+    const dits = isFinite(gq) ? md / gq < 2 : md < 2 * 1.2 / cfg.wpm;
+    types = ds.map(() => dits ? '.' : '-');
+  }
+  const dd0 = ds.filter((d, i) => types[i] === '.'), dh0 = ds.filter((d, i) => types[i] === '-');
+  let u = dd0.length >= 2 ? median(dd0) : dh0.length ? median(dh0) / 3 : 1.2 / cfg.wpm;
+
+  const dits = [], dahs = [], intra = [], charG = [], wordG = [];
+  let chars = [], copied = [], merges = 0, wordMerges = 0, extras = 0, missing = 0;
+  const display = [];
+
+  if (!drill) {
+    let segs;
+    for (let it = 0; it < 3; it++) {
+      segs = segmentFree(marks, types, u, b, 3 * g.W);
+      let T = 0, U = 0;
+      for (const c of segs) if (c.tok) { T += marks[c.els[c.els.length - 1]].off - marks[c.els[0]].on; U += bodyUnits(c.code); }
+      if (U) u = T / U;
+    }
+    segs = segmentFree(marks, types, u, b, 3 * g.W);
+    segs.forEach((c, ci) => {
+      if (ci && c.gapType !== 'char') copied.push(' ');
+      copied.push(c.tok || '*');
+      if (c.tok) {
+        c.els.forEach((j, k) => { (types[j] === '.' ? dits : dahs).push(ds[j]); if (k) intra.push(gaps[j]); });
+      }
+      if (c.gapType === 'char') charG.push(c.gapBefore);
+      if (c.gapType === 'word') wordG.push(c.gapBefore);
+      const d = charDisplay(c.tok || '*', c.tok, c.els, marks, ds, gaps, types, u, g, c.gapType, c.gapBefore, !c.tok);
+      d.space = ci > 0 && c.gapType !== 'char';
+      display.push(d);
+    });
+    chars = segs;
+    res.clean = segs.length ? segs.filter(c => c.tok).length / segs.length : NaN;
+  } else {
+    const E = expectedElements(targetTokens);
+    if (E.length * marks.length > 6e6) { res.reason = 'long'; return res; }
+    let al;
+    for (let it = 0; it < 3; it++) {
+      al = align(E, ds, gaps, u, g);
+      let T = 0, U = 0;
+      forEachChar(E, al, types, (ci, ks, ok) => {
+        if (!ok) return;
+        T += marks[al.mE[ks[ks.length - 1]]].off - marks[al.mE[ks[0]]].on;
+        U += bodyUnits(ks.map(k => E[k].t).join(''));
+      });
+      if (U) u = T / U;
+    }
+    al = align(E, ds, gaps, u, g);
+    for (let k = 0; k < E.length; k++) {
+      const j = al.mE[k];
+      if (j < 0) { missing++; continue; }
+      if (types[j] === E[k].t) (E[k].t === '.' ? dits : dahs).push(ds[j]);
+      if (k > 0 && al.mE[k - 1] === j - 1 && E[k].gb !== 'none') {
+        const gp = gaps[j];
+        if (E[k].gb === 'intra') intra.push(gp);
+        else if (E[k].gb === 'char') { charG.push(gp); if (gp / u < b[0]) merges++; }
+        else if (E[k].gb === 'word') { wordG.push(gp); if (gp / u < b[1]) wordMerges++; }
+      }
+    }
+    for (let j = 0; j < marks.length; j++) if (al.mO[j] < 0) extras++;
+    // per target character display
+    let ciToTi = [];
+    targetTokens.forEach((t, ti) => { if (t !== ' ') ciToTi.push(ti); });
+    forEachChar(E, al, types, (ci, ks, ok) => {
+      const js = ks.map(k => al.mE[k]).filter(j => j >= 0);
+      const k0 = ks[0], gb = E[k0].gb, j0 = al.mE[k0];
+      const gapBefore = j0 > 0 && k0 > 0 && al.mE[k0 - 1] === j0 - 1 ? gaps[j0] : null;
+      let els = [], heard = '';
+      if (js.length) {
+        let a = Math.min.apply(null, js), z = Math.max.apply(null, js);
+        // pull in unmatched (extra) marks that were keyed as part of this same letter
+        while (a > 0 && al.mO[a - 1] < 0 && gaps[a] / u < b[0]) a--;
+        while (z + 1 < marks.length && al.mO[z + 1] < 0 && gaps[z + 1] / u < b[0]) z++;
+        for (let j = a; j <= z; j++) els.push(j);
+        heard = decodeCode(els.map(j => types[j]).join('')) || '*';
+      }
+      const tok = targetTokens[ciToTi[ci]];
+      const d = charDisplay(tok, heard, els, marks, ds, gaps, types, u, g, gb, gapBefore, !ok, ks.map(k => E[k].t));
+      d.space = gb === 'word';
+      display.push(d);
+    });
+    // what a listener would copy (free decode with the session's own unit)
+    const segs = segmentFree(marks, types, u, b, 1e9);
+    segs.forEach((c, ci) => { if (ci && c.gapType !== 'char') copied.push(' '); copied.push(c.tok || '*'); });
+    const tgt = targetTokens.slice();
+    const dist = lev(copied, tgt);
+    res.acc = Math.max(0, 1 - dist / tgt.length);
+    res.charsOk = display.filter(d => !d.err).length; res.charsTotal = display.length;
+    chars = display;
+  }
+
+  // ----- stats
+  const mdDit = median(dits), mdDah = median(dahs);
+  const st = {
+    u, wpm: 1.2 / u,
+    ditR: mdDit / u, dahR: mdDah / u, dahDit: mdDah / mdDit,
+    weight: intra.length >= 3 && dits.length >= 3 ? mdDit / median(intra) : NaN,
+    intraR: median(intra) / u, charR: charG.length >= 2 ? median(charG) / u : NaN, wordR: wordG.length >= 1 ? median(wordG) / u : NaN,
+    nDit: dits.length, nDah: dahs.length, nIntra: intra.length, nChar: charG.length, nWord: wordG.length
+  };
+  const cvs = [[robustCV(dits), dits.length], [robustCV(dahs), dahs.length], [robustCV(intra), intra.length]].filter(p => isFinite(p[0]));
+  const cw = cvs.reduce((s, p) => s + p[1], 0);
+  st.cvEl = cw ? cvs.reduce((s, p) => s + p[0] * p[1], 0) / cw : NaN;
+  st.cvCg = charG.length >= 4 ? robustCV(charG) : NaN;
+  // speed drift (straight key): unit in the first vs last third
+  if (dits.length >= 12) {
+    const n3 = Math.floor(marks.length / 3);
+    const ua = median(ds.slice(0, n3).filter((d, i) => types[i] === '.'));
+    const ub = median(ds.slice(marks.length - n3).filter((d, i) => types[marks.length - n3 + i] === '.'));
+    st.drift = isFinite(ua) && isFinite(ub) ? Math.log(ub / ua) : NaN;
+  } else st.drift = NaN;
+  // effective speed (reading pauses capped)
+  let active = 0, units = 0;
+  ds.forEach(d => active += d);
+  gaps.forEach(gp => { if (gp != null) active += Math.min(gp, 1.5 * g.W * u); });
+  if (drill) { const E = expectedElements(targetTokens); units = E.reduce((s, e) => s + (e.t === '.' ? 1 : 3) + (e.gb === 'intra' ? 1 : e.gb === 'char' ? 3 : e.gb === 'word' ? 7 : 0), 0); }
+  else chars.forEach((c, i) => { if (c.tok) units += bodyUnits(c.code); if (i) units += c.gapType === 'char' ? 3 : 7; });
+  st.effWpm = active > 0 ? 1.2 * units / active : NaN;
+  st.duration = marks[marks.length - 1].off - marks[0].on;
+
+  // ----- scores
+  const paddle = cfg.keyType !== 'straight';
+  const m = {};
+  const sDD = isFinite(st.dahDit) ? devScore(st.dahDit, 3, 0.08, 0.35, 0.08, 0.6) : null;
+  const sW = isFinite(st.weight) ? devScore(st.weight, 1, 0.15, 0.5, 0.15, 0.8) : null;
+  m.rhythm = combine([[sDD, 0.6], [sW, 0.4]]);
+  m.letters = isFinite(st.charR) ? devScore(st.charR, g.C, 0.10, 0.34, 0.18, 1.0) : null;
+  m.words = isFinite(st.wordR) ? devScore(st.wordR, g.W, 0.12, 0.42, drill ? 9 : 0.35, drill ? 20 : 2.0) : null;
+  const sEl = linScore(st.cvEl, 0.06, 0.30), sCg = linScore(st.cvCg, 0.12, 0.50);
+  const sDr = !paddle && isFinite(st.drift) ? linScore(Math.abs(st.drift), 0.05, 0.30) : null;
+  m.steady = paddle ? combine([[sEl, 0.15], [sCg, 0.85]]) : combine([[sEl, 0.5], [sCg, 0.3], [sDr, 0.2]]);
+  m.acc = drill ? Math.round(100 * res.acc) : isFinite(res.clean) ? Math.round(100 * res.clean) : null;
+  const wts = WEIGHTS[(paddle ? 'paddle' : 'straight') + ':' + (drill ? 'drill' : 'free')];
+  let sw = 0, ss = 0;
+  for (const k in wts) if (m[k] != null) { ss += m[k] * wts[k]; sw += wts[k]; }
+  const overall = sw ? Math.round(ss / sw) : 0;
+
+  Object.assign(res, {
+    ok: true, stats: st, scores: m, overall, grade: gradeOf(overall), sub: { dahDit: sDD, weight: sW, el: sEl, cg: sCg, drift: sDr },
+    merges, wordMerges, extras, missing, chars: display, copied: copied.join(''), copiedTokens: copied,
+    target: drill ? targetTokens.join('') : null, marks
+  });
+  res.feedback = feedback(res, cfg);
+  return res;
+}
+
+function forEachChar(E, al, types, fn) {
+  let k = 0;
+  while (k < E.length) {
+    const ci = E[k].ci, ks = [];
+    while (k < E.length && E[k].ci === ci) ks.push(k++);
+    const matched = ks.every(q => al.mE[q] >= 0);
+    const ok = matched && ks.every(q => types[al.mE[q]] === E[q].t) && al.mE[ks[ks.length - 1]] - al.mE[ks[0]] === ks.length - 1;
+    fn(ci, ks, ok);
+  }
+}
+
+function charDisplay(label, heard, els, marks, ds, gaps, types, u, g, gapType, gapBefore, err, expectedTypes) {
+  const items = els.map((j, k) => ({ t: types[j], d: ds[j] / u, ideal: types[j] === '.' ? 1 : 3, gap: k ? gaps[j] / u : null }));
+  let dev = 0;
+  for (const it of items) { dev = Math.max(dev, Math.abs(Math.log(it.d / it.ideal))); if (it.gap != null) dev = Math.max(dev, Math.abs(Math.log(it.gap))); }
+  let gb = null;
+  if (gapBefore != null && gapType && gapType !== 'none') {
+    const ideal = gapType === 'char' ? g.C : g.W;
+    gb = { r: gapBefore / u, ideal, type: gapType };
+    if (gapType === 'char') { const r = gb.r / ideal; dev = Math.max(dev, r < 1 ? -Math.log(r) : 0.5 * Math.log(r)); }
+    else if (gapType === 'word' && gb.r < ideal) dev = Math.max(dev, -Math.log(gb.r / ideal));
+  }
+  const q = err ? 'bad' : dev < Math.log(1.25) ? 'good' : dev < Math.log(1.6) ? 'ok' : 'bad';
+  return { label, heard, items, expected: expectedTypes ? expectedTypes.join('') : null, gapBefore: gb, q, err: !!err, dev, start: els.length ? marks[els[0]].on : null };
+}
+
+// ---------------------------------------------------------------- feedback text
+function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+function pct(x) { return Math.round(x * 100) + '%'; }
+function feedback(r, cfg) {
+  const s = r.scores, st = r.stats, paddle = cfg.keyType !== 'straight', drill = r.mode === 'drill';
+  const C = r.idealC, W = r.idealW, Cs = f1(C).replace(/\.0$/, ''), Ws = f1(W).replace(/\.0$/, '');
+  const items = {};
+  // rhythm
+  if (s.rhythm != null) {
+    let msg, tip = null, drillName = 'rhythm';
+    const dd = st.dahDit, w = st.weight;
+    const ddTxt = isFinite(dd) ? f1(dd) + ' : 1' : '—';
+    if (s.rhythm >= 88) msg = paddle ? `Keyer rhythm is spot on (${ddTxt}).` : `Textbook rhythm. Your dahs are ${f1(dd)}× your dit.`;
+    else if (isFinite(dd) && dd < 2.8 && (r.sub.dahDit ?? 100) <= (r.sub.weight ?? 100)) {
+      msg = `Dahs are a touch short (${f1(dd)}×, aim for 3×).`;
+      tip = paddle ? `Check the 7300's Dot/Dash Ratio under KEYER › EDIT/SET › CW-KEY SET (default 1:1:3.0).` : `Hold each dah a little longer than feels natural. Think "daaah", not "dah".`;
+    } else if (isFinite(dd) && dd > 3.3 && (r.sub.dahDit ?? 100) <= (r.sub.weight ?? 100)) {
+      msg = `Dahs are running long (${f1(dd)}×, aim for 3×).`;
+      tip = paddle ? `Check the 7300's Dot/Dash Ratio under KEYER › EDIT/SET › CW-KEY SET (default 1:1:3.0).` : `Lift off a fraction sooner at the end of each dah.`;
+    } else if (isFinite(w) && w > 1) {
+      msg = `Tones are heavy compared with the gaps inside letters (dit ${f1(w)}× the gap).`;
+      tip = `Release the key a little sooner, so the dits and the gaps inside a letter come out the same length.`;
+    } else if (isFinite(w)) {
+      msg = `The gaps inside letters are stretched (gap ${f1(1 / w)}× the dit).`;
+      tip = `Keep each letter flowing as one sound. Don't pause between its dits and dahs.`;
+    } else msg = `Rhythm ${ddTxt}.`;
+    items.rhythm = { key: 'rhythm', label: 'Rhythm', value: ddTxt, ideal: '3 : 1', score: s.rhythm, msg, tip, drill: drillName };
+  }
+  if (s.letters != null) {
+    const x = st.charR; let msg, tip = null;
+    if (s.letters >= 88) msg = `Letter gaps are spot on (${f1(x)} dits).`;
+    else if (x < C) { msg = `Letters are running together (${f1(x)} dits, aim for ${Cs}).`; tip = `Pause a full beat after every letter. This is the #1 fix for clean copy.` + (r.merges ? ` ${r.merges} letter${r.merges > 1 ? 's' : ''} merged into a different letter, which is a spacing problem, not a knowledge one.` : ''); }
+    else { msg = `Letter gaps are a bit long (${f1(x)} dits, aim for ${Cs}).`; tip = paddle ? `Fine while you're learning. Tighten up as each letter becomes automatic.` : `Fine while you're learning. Tighten up as you get confident.`; }
+    items.letters = { key: 'letters', label: 'Letter gaps', value: f1(x) + ' dits', ideal: Cs + ' dits', score: s.letters, msg, tip, drill: 'spacing' };
+  }
+  if (s.words != null) {
+    const x = st.wordR; let msg, tip = null;
+    if (s.words >= 88) msg = drill && x > W * 1.3 ? `Word gaps are nice and clear. Long pauses while you read the next word are fine.` : `Word gaps are clear (${f1(x)} dits).`;
+    else if (x < W) { msg = `Words are blurring together (${f1(x)} dits, aim for ${Ws}).`; tip = `Leave a clear breath between words, more than twice your letter gap.`; }
+    else { msg = `Long pauses between words (${f1(x)} dits). Totally fine while learning.`; tip = null; }
+    items.words = { key: 'words', label: 'Word gaps', value: f1(x) + ' dits', ideal: Ws + ' dits', score: s.words, msg, tip, drill: 'words' };
+  }
+  if (s.steady != null) {
+    let msg, tip = null;
+    const el = st.cvEl, cg = st.cvCg, dr = st.drift;
+    const worst = paddle ? 'cg' : [['el', r.sub.el], ['cg', r.sub.cg], ['drift', r.sub.drift]].filter(p => p[1] != null).sort((a, b2) => a[1] - b2[1])[0]?.[0];
+    const shown = paddle ? cg : el;
+    const val = isFinite(shown) ? '±' + Math.round(shown * 100) + '%' : '—';
+    if (s.steady >= 88) msg = paddle ? `Your letter spacing is steady (${val} wobble).` : `Rock-steady timing (${val} wobble).`;
+    else if (worst === 'drift' && isFinite(dr)) { msg = dr < 0 ? `You sped up about ${Math.round(-dr * 100)}% during the session.` : `You slowed down about ${Math.round(dr * 100)}% during the session.`; tip = `Pick one speed and hold it. Relaxed and steady beats fast.`; }
+    else if (worst === 'cg' && isFinite(cg)) { msg = `Your letter spacing varies (±${Math.round(cg * 100)}%).`; tip = `Aim for the same pause every time. Count "one-two-three" in dits after each letter.`; }
+    else { msg = `Element lengths wobble (±${Math.round((el || 0) * 100)}%).`; tip = `Relax your wrist and send slow, even runs of "V V V" and "H H H".`; }
+    items.steady = { key: 'steady', label: 'Steadiness', value: val, ideal: paddle ? '±12%' : '±6%', score: s.steady, msg, tip, drill: 'steady' };
+  }
+  if (s.acc != null) {
+    let msg, tip = null;
+    if (drill) {
+      const bad = r.charsTotal - r.charsOk;
+      if (s.acc >= 100) msg = `100% copy. A listener would get every letter.`;
+      else if (s.acc >= 95) msg = `${s.acc}% copy. A listener would get almost all of it.`;
+      else { msg = `${s.acc}% copy, with ${bad} letter${bad === 1 ? '' : 's'} off target.`; tip = r.merges || r.wordMerges ? `Some of the misses are spacing, not wrong letters. Check the red letters below.` : `Check the red letters below and drill those ones slowly.`; }
+      items.acc = { key: 'acc', label: 'Accuracy', value: s.acc + '%', ideal: '100%', score: s.acc, msg, tip, drill: 'retry' };
+    } else {
+      if (s.acc >= 95) msg = `${s.acc}% of your letters decoded cleanly.`;
+      else { msg = `${s.acc}% of letters decoded cleanly. The rest made no valid Morse character.`; tip = `Slow down a notch. Clean beats quick.`; }
+      items.acc = { key: 'acc', label: 'Clean letters', value: s.acc + '%', ideal: '100%', score: s.acc, msg, tip, drill: 'retry' };
+    }
+  }
+  const order = ['acc', 'letters', 'rhythm', 'words', 'steady'].filter(k => items[k]);
+  const list = order.map(k => items[k]);
+  const wins = list.filter(i => i.score >= 88).sort((a, b2) => b2.score - a.score).slice(0, 2);
+  const weights = WEIGHTS[(paddle ? 'paddle' : 'straight') + ':' + (drill ? 'drill' : 'free')];
+  // focus = the habit costing the most points; accuracy misses caused by spacing point at the spacing
+  const cand = list.filter(i => i.score < 88).sort((a, b2) => (100 - b2.score) * weights[b2.key] - (100 - a.score) * weights[a.key]);
+  let focus = cand[0] || null;
+  if (focus && focus.key === 'acc' && (r.merges || r.wordMerges) && cand.length > 1) focus = cand.find(i => i.key === 'letters' || i.key === 'words') || cand[1];
+  return { list, wins, focus, best: wins.length ? null : list.slice().sort((a, b2) => b2.score - a.score)[0] };
+}
+
+// ---------------------------------------------------------------- drills
+const KOCH = ['K','M','U','R','E','S','N','A','P','T','L','W','I','.','J','Z','<BT>','F','O','Y',',','V','G','5','/','Q','9','2','H','3','8','B','?','4','7','C','1','D','6','0','X'];
+const WORDS = ['CQ','DE','TU','73','599','5NN','RST','UR','ES','FB','OM','HR','WX','RIG','ANT','PWR','NAME','QTH','QSL','QRZ','QRM','QSB','QRP','AGN','PSE','TNX','FER','GM','GA','GE','BK','OK','HI','THE','AND','YOU','FOR','ARE','WITH','THIS','HAVE','FROM','THAT','WILL','WHAT','GOOD','NICE','RADIO','KEY','CALL','COPY','SOLID','SUN','RAIN','WARM','COLD','HOME','WORK','TIME','BEST','CW'];
+const NAMES = ['BOB','JIM','SUE','ANN','TOM','PETE','KEN','LIZ','MAX','RAY','JO','DAVE'];
+const QTHS = ['SYDNEY','PERTH','HOBART','DARWIN','CAIRNS','DUBBO','ORANGE','GEELONG','BALLARAT','TAMWORTH','WAGGA','AUCKLAND'];
+const WX = ['SUNNY','CLOUDY','RAIN','WARM','COLD','WINDY','FINE'];
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const SPACING = ['E','T','I','M','A','N','S','O'];
+const RHYTHM = ['R','K','A','N','U','D','W','G','V','B','F','L','P'];
+function pick(rng, a) { return a[Math.floor(rng() * a.length)]; }
+function randCall(rng) {
+  const r = rng(), L = n => Array.from({ length: n }, () => pick(rng, LETTERS)).join('');
+  if (r < 0.5) return 'VK' + (1 + Math.floor(rng() * 8)) + L(rng() < 0.6 ? 3 : 2);
+  if (r < 0.6) return 'VK' + (1 + Math.floor(rng() * 8)) + 'F' + L(3);
+  if (r < 0.75) return 'ZL' + (1 + Math.floor(rng() * 4)) + L(3);
+  return pick(rng, ['W', 'K', 'N', 'G', 'M', 'JA', 'DL', 'VE', 'EA', 'F']) + Math.floor(rng() * 10) + L(rng() < 0.5 ? 2 : 3);
+}
+function groups(rng, pool, n, len, weightNewest) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    let gstr = [];
+    for (let k = 0; k < len; k++) {
+      if (weightNewest && pool.length > 2 && rng() < 0.35) gstr.push(pool[pool.length - 1 - Math.floor(rng() * 2)]);
+      else gstr.push(pick(rng, pool));
+    }
+    out.push(gstr.join(''));
+  }
+  return out.join(' ');
+}
+const DRILLS = {
+  words: { name: 'Words & ham abbreviations' },
+  letters: { name: 'Mixed letters' },
+  koch: { name: 'Koch lesson' },
+  calls: { name: 'Callsigns' },
+  qso: { name: 'QSO phrases' },
+  numbers: { name: 'Numbers' },
+  spacing: { name: 'Spacing drill' },
+  rhythm: { name: 'Rhythm drill' },
+  steady: { name: 'Steady runs' },
+  custom: { name: 'My own text' }
+};
+function makeDrill(type, o, rng) {
+  rng = rng || Math.random; o = o || {};
+  const n = clamp(+o.groups || 5, 2, 12);
+  switch (type) {
+    case 'letters': return groups(rng, LETTERS, n, 5);
+    case 'koch': { const L = clamp(+o.koch || 2, 1, KOCH.length - 1); return groups(rng, KOCH.slice(0, L + 1), n, 5, true); }
+    case 'calls': return Array.from({ length: n }, () => randCall(rng)).join(' ');
+    case 'numbers': return groups(rng, '0123456789'.split(''), n, 5);
+    case 'spacing': return groups(rng, SPACING, n, 4);
+    case 'rhythm': return groups(rng, RHYTHM, n, 4);
+    case 'steady': return Array.from({ length: n }, () => pick(rng, ['VVV', 'HHH', 'SSS', 'TTT', 'OOO', '555', 'EEE'])).join(' ');
+    case 'custom': return (o.custom || 'CQ CQ DE VK2ABC K').toUpperCase();
+    case 'qso': {
+      const my = (o.call || '').toUpperCase().trim() || randCall(rng), dx = randCall(rng);
+      const nm = (o.name || '').toUpperCase().trim() || pick(rng, NAMES), qth = (o.qth || '').toUpperCase().trim() || pick(rng, QTHS);
+      const rig = (o.rig || '').toUpperCase().trim();
+      const t = [
+        `CQ CQ CQ DE ${my} ${my} K`,
+        `${dx} DE ${my} GM TNX FER CALL UR RST 579 579 <BT> NAME ${nm} ${nm} QTH ${qth} ${qth} HW? <KN>`,
+        `${dx} DE ${my} R TNX FER RPT ${rig ? 'RIG ' + rig + ' ' : ''}WX ${pick(rng, WX)} <BT> ${dx} DE ${my} <KN>`,
+        `${dx} DE ${my} TNX FER QSO 73 ES GL <SK> E E`,
+        `${dx} DE ${my} UR RST 599 5NN <BT> NAME ${nm} <BT> QTH ${qth} <AR> ${dx} DE ${my} <KN>`
+      ];
+      return pick(rng, t);
+    }
+    default: return Array.from({ length: n + 1 }, () => pick(rng, WORDS)).join(' ');
+  }
+}
+
+// ---------------------------------------------------------------- synthesis (demo, "hear it", tests)
+// timing: {wpm, effWpm, farnsworth, dahRatio, ditScale, intraRatio, charRatio, wordRatio, jitter}
+function scheduleMarks(tokens, tm, rng) {
+  rng = rng || mulberry32(1);
+  const u = 1.2 / tm.wpm, g = idealGaps(tm);
+  const J = tm.jitter || 0, jit = () => J ? Math.exp(J * gauss(rng)) : 1;
+  const marks = []; let t = tm.lead || 0.4, prevSpace = false, first = true;
+  for (const tok of tokens) {
+    if (tok === ' ') { prevSpace = true; continue; }
+    const code = codeOf(tok);
+    if (!first) {
+      const gapU = prevSpace ? (tm.wordRatio || g.W) : (tm.charRatio || g.C);
+      t += gapU * u * jit();
+    }
+    for (let k = 0; k < code.length; k++) {
+      if (k) t += (tm.intraRatio || 1) * u * jit();
+      const d = (code[k] === '.' ? (tm.ditScale || 1) : (tm.dahRatio || 3)) * u * jit();
+      marks.push({ on: t, off: t + d }); t += d;
+    }
+    first = false; prevSpace = false;
+  }
+  return marks;
+}
+function renderTone(marks, o) {
+  const sr = o.sr || 48000, f = o.freq || 600, rise = o.rise == null ? 0.004 : o.rise;
+  const end = (marks.length ? marks[marks.length - 1].off : 0) + (o.tail || 0.6);
+  const n = Math.ceil(end * sr), x = new Float32Array(n);
+  const A = Math.pow(10, (o.ampDb == null ? -12 : o.ampDb) / 20);
+  const rng = mulberry32(o.seed || 7);
+  for (const m of marks) {
+    const s0 = Math.max(0, Math.floor((m.on - rise / 2) * sr)), s1 = Math.min(n, Math.ceil((m.off + rise / 2) * sr));
+    for (let i = s0; i < s1; i++) {
+      const t = i / sr;
+      let e = 1;
+      if (rise > 0) {
+        if (t < m.on + rise / 2) e = 0.5 - 0.5 * Math.cos(Math.PI * clamp((t - (m.on - rise / 2)) / rise, 0, 1));
+        if (t > m.off - rise / 2) e = Math.min(e, 0.5 + 0.5 * Math.cos(Math.PI * clamp((t - (m.off - rise / 2)) / rise, 0, 1)));
+      } else e = t >= m.on && t < m.off ? 1 : 0;
+      x[i] += A * e * Math.sin(2 * Math.PI * f * t);
+    }
+  }
+  if (o.echo) for (const [delay, gain] of o.echo) { const D = Math.round(delay * sr); for (let i = n - 1; i >= D; i--) x[i] += gain * x[i - D]; }
+  if (o.noiseDb != null) { const N = Math.pow(10, o.noiseDb / 20); for (let i = 0; i < n; i++) x[i] += N * gauss(rng); }
+  if (o.hum) { const H = Math.pow(10, o.hum / 20); for (let i = 0; i < n; i++) x[i] += H * Math.sin(2 * Math.PI * 50 * i / sr); }
+  return x;
+}
+
+const API = {
+  CODE, PROSIGN, REV, KOCH, DRILLS, codeOf, decodeCode, tokenize, bodyUnits, idealGaps, gapBounds,
+  median, quantile, robustCV, lev, mulberry32, ToneDSP, KeyDetector, StreamDecoder, twoMeans,
+  fft, peakFromPower, detectPitch, marksFromSamples, analyse, expectedElements, align, devScore, gradeOf,
+  makeDrill, scheduleMarks, renderTone, WEIGHTS
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = API;
+else root.CW = API;
+})(typeof self !== 'undefined' ? self : this);
+</script>
+<script>
+{
+const E = window.CW;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+const DEF = { keyType: 'paddle', wpm: 18, farnsworth: false, effWpm: 10, drill: 'words', groups: 5, koch: 2, call: '', name: '', qth: '', rig: '', custom: 'CQ CQ DE VK2ABC K', autoStop: 6, pitch: 0 };
+const DRILL_NAMES = { words: 'Words', qso: 'QSO', calls: 'Callsigns', letters: 'Letters', koch: 'Koch', numbers: 'Numbers', spacing: 'Spacing', rhythm: 'Rhythm', steady: 'Steady', custom: 'Own text', free: 'Free' };
+
+// ------------------------------------------------------------ storage
+const local = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const clean = o => JSON.parse(JSON.stringify(o, (k, v) => typeof v === 'number' && !isFinite(v) ? null : v));
+const Store = {
+  kind: 'device', db: null, uid: null,
+  async init() {
+    if (!IN_CLAUDE) return false;
+    try {
+      const timeout = new Promise(r => setTimeout(() => r(null), 10000));
+      const [db, user] = await Promise.race([Promise.all([window.claude.use('db'), window.claude.use('user')]), timeout.then(() => [null, null])]);
+      const id = user ? await user.id() : null;
+      if (db && id) { this.db = db; this.uid = id; this.db.collection('logs/' + id + '/sessions'); this.kind = 'claude'; return true; }
+    } catch (e) { console.warn('db unavailable', e); }
+    return false;
+  },
+  col() { return this.db.collection('logs/' + this.uid + '/sessions'); },
+  setDoc() { return this.db.doc('logs/' + this.uid + '/meta/settings'); },
+  async load() {
+    if (this.kind !== 'claude') return { sessions: local.get('cwc.sessions', []), settings: local.get('cwc.settings', null) };
+    const [snap, st] = await Promise.all([this.col().orderBy('ts', 'desc').limit(500).get(), this.setDoc().get()]);
+    return { sessions: snap.docs.map(d => d.data()), settings: st.exists ? st.data() : null };
+  },
+  async saveSession(s) {
+    if (this.kind === 'claude') {
+      try { await this.col().doc(s.id).set(clean(s)); }
+      catch (e) { toast(e && e.code === 'quota_exceeded' ? 'Storage is full. Delete old sessions in Setup.' : 'Could not save that session. Please try again.'); }
+      return;
+    }
+    const all = local.get('cwc.sessions', []);
+    all.unshift(clean(s));
+    all.slice(120).forEach(x => { delete x.marks; });
+    if (!local.set('cwc.sessions', all.slice(0, 400))) toast('Phone storage is full. Export a backup, then delete old sessions.');
+  },
+  async deleteAll(list) {
+    if (this.kind === 'claude') { for (const s of list) { try { await this.col().doc(s.id).delete(); } catch (e) {} } return; }
+    local.set('cwc.sessions', []);
+  },
+  _t: 0, _last: '',
+  saveSettings(s) {
+    clearTimeout(this._t);
+    this._t = setTimeout(async () => {
+      const body = JSON.stringify(s);
+      if (body === this._last) return;
+      this._last = body;
+      local.set('cwc.settings', s);
+      if (this.kind === 'claude') { try { await this.setDoc().set(clean(s)); } catch (e) {} }
+    }, 800);
+  }
+};
+
+function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
+function sanitizeSettings(o) {
+  const s = Object.assign({}, DEF);
+  if (!o || typeof o !== 'object') return s;
+  const n = (v, lo, hi, d) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d;
+  if (o.keyType === 'straight' || o.keyType === 'paddle') s.keyType = o.keyType;
+  s.wpm = n(o.wpm, 5, 40, DEF.wpm); s.effWpm = n(o.effWpm, 3, 39, DEF.effWpm); s.groups = n(o.groups, 2, 12, DEF.groups);
+  s.koch = n(o.koch, 1, 40, DEF.koch); s.autoStop = n(o.autoStop, 0, 12, DEF.autoStop); s.pitch = n(o.pitch, 0, 2000, 0); s.farnsworth = !!o.farnsworth;
+  if (typeof o.drill === 'string' && DRILL_NAMES[o.drill]) s.drill = o.drill;
+  for (const k of ['call', 'name', 'qth', 'rig']) if (typeof o[k] === 'string') s[k] = o[k].toUpperCase().replace(/[^A-Z0-9/ ]/g, '').slice(0, 16);
+  if (typeof o.custom === 'string') s.custom = o.custom.slice(0, 400);
+  return s;
+}
+function sanitizeSession(s) {
+  if (!s || typeof s !== 'object' || typeof s.id !== 'string' || !/^[A-Za-z0-9]{1,40}$/.test(s.id) || typeof s.ts !== 'number') return null;
+  const sc = s.scores && typeof s.scores === 'object' ? s.scores : {}, st = s.stats && typeof s.stats === 'object' ? s.stats : {};
+  const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : null;
+  return {
+    id: s.id, ts: s.ts, v: 1, source: ['live', 'file', 'demo'].includes(s.source) ? s.source : 'live',
+    mode: s.mode === 'drill' ? 'drill' : 'free', drill: typeof s.drill === 'string' && DRILL_NAMES[s.drill] ? s.drill : 'free',
+    keyType: s.keyType === 'straight' ? 'straight' : 'paddle', wpmTarget: num(s.wpmTarget) || 18, farnsworth: !!s.farnsworth, effWpmTarget: num(s.effWpmTarget) || 10,
+    target: str(s.target, 2000), copied: str(s.copied, 2000) || '', overall: Math.max(0, Math.min(100, Math.round(num(s.overall) || 0))), grade: str(s.grade, 40) || '',
+    scores: { rhythm: num(sc.rhythm), letters: num(sc.letters), words: num(sc.words), steady: num(sc.steady), acc: num(sc.acc) },
+    stats: { wpm: num(st.wpm), effWpm: num(st.effWpm), dahDit: num(st.dahDit), weight: num(st.weight), charR: num(st.charR), wordR: num(st.wordR), cvEl: num(st.cvEl), cvCg: num(st.cvCg), drift: num(st.drift), duration: num(st.duration) || 0 },
+    idealC: num(s.idealC) || 3, idealW: num(s.idealW) || 7, merges: num(s.merges) || 0, focus: str(s.focus, 20), letters: num(s.letters) || 0,
+    acc: num(s.acc), pitch: num(s.pitch), snr: num(s.snr), marks: Array.isArray(s.marks) ? s.marks.filter(v => typeof v === 'number' && isFinite(v)).slice(0, 20000) : []
+  };
+}
+const cleanList = a => (Array.isArray(a) ? a : []).map(sanitizeSession).filter(Boolean).sort((x, y) => y.ts - x.ts);
+let S = sanitizeSettings(local.get('cwc.settings', null));
+let sessions = cleanList(local.get('cwc.sessions', []));
+let drillText = '';
+let current = null; // {r, sess}
+
+// ------------------------------------------------------------ helpers
+function toast(msg, ms) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+function fmtTok(t) { return t.startsWith('<') ? '<span class="ps">' + esc(t.slice(1, -1)) + '</span>' : esc(t); }
+function codeStr(code) { return String(code || '').replace(/\./g, '·').replace(/-/g, '−'); }
+function isFree() { return S.drill === 'free'; }
+function cfg() { return { wpm: S.wpm, keyType: S.keyType, farnsworth: S.farnsworth, effWpm: S.effWpm }; }
+function f1(x) { return isFinite(x) ? (Math.round(x * 10) / 10).toFixed(1) : '–'; }
+function colorOf(score) { return score >= 88 ? 'var(--good)' : score >= 70 ? 'var(--ok)' : 'var(--bad)'; }
+function dateStr(ts) { const d = new Date(ts); return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+function dayKey(ts) { const d = new Date(ts); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+function cssColor(v) { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; }
+let COLORS = {};
+function readColors() { COLORS = { ink: cssColor('--tinta'), ink2: cssColor('--tinta2'), muted: cssColor('--muted'), good: cssColor('--good'), ok: cssColor('--ok'), bad: cssColor('--bad'), brass: cssColor('--brass'), line: cssColor('--line'), text: cssColor('--ink') }; }
+
+// ------------------------------------------------------------ views
+function show(v) {
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v || (v === 'results' && b.dataset.v === 'practice'))));
+  for (const id of ['practice', 'results', 'progress', 'setup']) $('#v-' + id).hidden = id !== v;
+  if (v === 'progress') renderProgress();
+  if (v === 'setup') renderSetup();
+  if (v === 'practice') { drawTape(); }
+}
+$$('.tabs button').forEach(b => b.addEventListener('click', () => { if (L.on && b.dataset.v !== 'practice') stopLive(false, true); show(b.dataset.v); }));
+
+// ------------------------------------------------------------ drill
+function newDrill() {
+  drillText = isFree() ? '' : E.makeDrill(S.drill, S);
+  renderDrill();
+}
+function renderDrill() {
+  $('#drillType').value = S.drill;
+  const t = $('#target');
+  if (isFree()) {
+    t.className = 'target free';
+    t.textContent = 'Send anything you like. Letters, words, a QSO. Scoring checks your timing and how cleanly each letter decodes.';
+  } else {
+    t.className = 'target';
+    t.innerHTML = E.tokenize(drillText).map(x => x === ' ' ? ' ' : fmtTok(x)).join('');
+  }
+  $('#newDrill').disabled = isFree() || S.drill === 'custom';
+  $('#hear').disabled = isFree();
+  $('#progbar').style.width = '0';
+}
+$('#drillType').addEventListener('change', e => { S.drill = e.target.value; saveSettings(); newDrill(); clearLiveCopy(); });
+$('#newDrill').addEventListener('click', () => { newDrill(); clearLiveCopy(); });
+
+// ------------------------------------------------------------ hear it
+let player = null;
+$('#hear').addEventListener('click', async () => {
+  if (player) { stopPlayer(); return; }
+  if (L.on) { toast('Stop listening first, or the app will hear itself.'); return; }
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+    await ctx.resume();
+    const marks = E.scheduleMarks(E.tokenize(drillText), { wpm: S.wpm, farnsworth: S.farnsworth, effWpm: S.effWpm, lead: 0.15 });
+    if (!marks.length) return;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.frequency.value = S.pitch || 600; g.gain.value = 0; osc.connect(g); g.connect(ctx.destination);
+    const t0 = ctx.currentTime + 0.05;
+    for (const m of marks) { g.gain.setTargetAtTime(0.28, t0 + m.on, 0.0015); g.gain.setTargetAtTime(0, t0 + m.off, 0.0015); }
+    const end = marks[marks.length - 1].off + 0.25;
+    osc.start(t0); osc.stop(t0 + end);
+    player = { ctx, timer: setTimeout(stopPlayer, (end + 0.2) * 1000) };
+    $('#hear').textContent = 'Stop';
+  } catch (e) { toast('Audio playback was blocked here.'); }
+});
+function stopPlayer() { if (!player) return; clearTimeout(player.timer); try { player.ctx.close(); } catch (e) {} player = null; $('#hear').textContent = 'Hear it'; }
+
+// ------------------------------------------------------------ live listening
+const L = { on: false, marks: [], det: null, dec: null, freq: 600, sr: 48000, locked: false, lockCount: 0, lockFreq: 0, raf: 0 };
+const WORKLET_TAIL = `
+class CWProc extends AudioWorkletProcessor {
+  constructor(o) { super(); this.d = new ToneDSP(sampleRate, o.processorOptions.f, 64); this.b = [];
+    this.port.onmessage = e => { if (e.data && e.data.f) this.d.setFreq(e.data.f); }; }
+  process(inputs) { const ch = inputs[0] && inputs[0][0];
+    if (ch) { this.d.run(ch, this.b); if (this.b.length >= 32) { this.port.postMessage(this.b); this.b = []; } }
+    return true; }
+}
+registerProcessor('cw-dsp', CWProc);`;
+
+function newDecoder() { return new E.StreamDecoder(cfg(), renderCopy); }
+function clearLiveCopy() { if (L.on) { L.marks = []; L.dec = newDecoder(); } else { L.marks = []; L.det = null; } $('#copy').innerHTML = ''; $('#progbar').style.width = '0'; drawTape(); }
+
+$('#keyBtn').addEventListener('click', () => { if (L.on) stopLive(false); else startLive(); });
+
+async function startLive() {
+  stopPlayer();
+  $('#micNote').hidden = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { micHelp('none'); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx;
+  try { ctx = new AC(); ctx.resume().catch(() => {}); } catch (e) { micHelp('audio'); return; }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+  } catch (e) { try { ctx.close(); } catch (x) {} micHelp(e && e.name); return; }
+  try { await setupAudio(stream, ctx); }
+  catch (e) { console.error(e); try { stream.getTracks().forEach(t => t.stop()); ctx.close(); } catch (x) {} micHelp('audio'); }
+}
+async function setupAudio(stream, ctx) {
+  try { await ctx.resume(); } catch (e) {}
+  Object.assign(L, { ctx, stream, sr: ctx.sampleRate, marks: [], freq: S.pitch || 600, locked: !!S.pitch, lockCount: 0, lockFreq: 0 });
+  L.det = new E.KeyDetector({ blockDur: 64 / L.sr, onMark });
+  L.dec = newDecoder();
+  const src = ctx.createMediaStreamSource(stream);
+  const an = ctx.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = 0.2; src.connect(an);
+  let node = null;
+  try {
+    if (!ctx.audioWorklet || !window.AudioWorkletNode) throw new Error('no worklet');
+    const url = URL.createObjectURL(new Blob([E.ToneDSP.toString() + WORKLET_TAIL], { type: 'text/javascript' }));
+    await ctx.audioWorklet.addModule(url);
+    node = new AudioWorkletNode(ctx, 'cw-dsp', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1], processorOptions: { f: L.freq } });
+    node.port.onmessage = ev => onBlocks(ev.data);
+    L.setFreq = f => node.port.postMessage({ f });
+  } catch (e) {
+    const dsp = new E.ToneDSP(L.sr, L.freq, 64), buf = [];
+    node = ctx.createScriptProcessor(2048, 1, 1);
+    node.onaudioprocess = ev => { buf.length = 0; dsp.run(ev.inputBuffer.getChannelData(0), buf); onBlocks(buf); };
+    L.setFreq = f => dsp.setFreq(f);
+  }
+  const mute = ctx.createGain(); mute.gain.value = 0;
+  src.connect(node); node.connect(mute); mute.connect(ctx.destination);
+  Object.assign(L, { src, an, node, mute, on: true });
+  L.tune = setInterval(autoTune, 250);
+  try { L.wake = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch (e) { L.wake = null; }
+  $('#keyBtn').classList.add('live'); $('#keyTxt').textContent = 'Stop & score';
+  $('#tapehint').textContent = L.locked ? 'Listening. Start sending whenever you’re ready.' : 'Listening. Send a few V’s so I can find your pitch.';
+  $('#copy').innerHTML = '';
+  $('#sigtxt').textContent = 'Listening';
+  updateLiveStats();
+  loop();
+}
+function micHelp(name) {
+  const n = $('#micNote'); n.hidden = false;
+  if (IN_CLAUDE) { n.innerHTML = '<b>The microphone is blocked inside Claude.</b> Use <b>Score a recording</b>, or put the app online for live listening (Setup › Go live).'; return; }
+  if (name === 'NotAllowedError' || name === 'SecurityError') n.innerHTML = '<b>Microphone permission is off.</b> Allow it for this site in your browser’s settings, then tap Start again.';
+  else if (name === 'NotFoundError') n.innerHTML = '<b>No microphone found.</b> Check that no other app is using it.';
+  else n.innerHTML = '<b>This browser can’t open the microphone here.</b> Open the app from its https:// address in Chrome or Safari.';
+}
+function onMark(m) { L.marks.push(m); L.dec.addMark(m); }
+function onBlocks(arr) {
+  if (!L.on) return;
+  const det = L.det;
+  for (let k = 0; k + 1 < arr.length; k += 2) det.push(arr[k], arr[k + 1]);
+  L.dec.tick(det.t, det.on || !!det.pending);
+  const last = det.on ? det.t : det.pending ? det.pending.off : det.lastMarkEnd;
+  if (S.autoStop > 0 && L.dec.charCount() > 0 && last > 0) {
+    const tgt = isFree() ? 0 : E.tokenize(drillText).filter(t => t !== ' ').length;
+    const need = tgt && L.dec.charCount() >= 0.9 * tgt ? Math.min(2.5, S.autoStop) : S.autoStop;
+    if (det.t - last > need) stopLive(true);
+  }
+}
+function autoTune() {
+  if (!L.on) return;
+  const an = L.an, n = an.frequencyBinCount;
+  if (!L.fb || L.fb.length !== n) { L.fb = new Float32Array(n); L.pw = new Float64Array(n); }
+  an.getFloatFrequencyData(L.fb);
+  for (let i = 0; i < n; i++) L.pw[i] = Math.pow(10, L.fb[i] / 10);
+  const pk = E.peakFromPower(L.pw, L.sr / an.fftSize);
+  updateLiveStats();
+  if (!pk || pk.prominence < 22) { L.lockCount = 0; return; }
+  if (Math.abs(pk.freq - L.freq) < 25) { L.lockCount = 0; if (!L.locked) { L.locked = true; S.pitch = Math.round(L.freq); saveSettings(); toast('Locked on ' + Math.round(L.freq) + ' Hz'); tapeHintReady(); } return; }
+  if (L.det.level > L.det.noise * 8 && L.det.purity > 0.45) { L.lockCount = 0; return; } // a tone is already in our band
+  if (L.lockFreq && Math.abs(pk.freq - L.lockFreq) < 15) L.lockCount++; else { L.lockFreq = pk.freq; L.lockCount = 1; }
+  if (L.lockCount >= 2) retune(pk.freq);
+}
+function retune(f) {
+  L.freq = f; L.setFreq(f); L.det.peak = 0; L.det.under = 0; L.lockCount = 0; L.locked = true;
+  if (L.dec.charCount() < 3) { L.marks = []; L.dec = newDecoder(); renderCopy(); }
+  S.pitch = Math.round(f); saveSettings();
+  toast('Locked on ' + Math.round(f) + ' Hz'); tapeHintReady(); updateLiveStats();
+}
+function tapeHintReady() { $('#tapehint').textContent = 'Locked on. Send when you’re ready.'; }
+function updateLiveStats() {
+  $('#lsPitch').textContent = L.on ? Math.round(L.freq) + ' Hz' + (L.locked ? '' : ' ?') : (S.pitch ? S.pitch + ' Hz' : 'auto');
+  $('#lsWpm').textContent = L.on && L.dec && L.marks.length > 3 ? Math.round(L.dec.wpm()) + ' WPM' : '–';
+  if (L.on && L.det && L.det.peak > 0) {
+    const db = 20 * Math.log10(Math.max(1, L.det.snr));
+    $('#lsSnr').textContent = db >= 30 ? 'strong' : db >= 20 ? 'good' : db >= 12 ? 'weak' : 'very weak';
+  } else $('#lsSnr').textContent = '–';
+}
+function loop() {
+  if (!L.on) return;
+  $('#led').classList.toggle('on', !!(L.det && L.det.on));
+  drawTape();
+  L.raf = requestAnimationFrame(loop);
+}
+function stopLive(auto, silent) {
+  if (!L.on) return;
+  L.on = false;
+  clearInterval(L.tune); cancelAnimationFrame(L.raf);
+  try { L.det.finish(); } catch (e) {}
+  try { L.src.disconnect(); L.node.disconnect(); L.mute.disconnect(); } catch (e) {}
+  try { L.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  try { L.ctx.close(); } catch (e) {}
+  try { if (L.wake) L.wake.release(); } catch (e) {}
+  $('#led').classList.remove('on');
+  $('#keyBtn').classList.remove('live'); $('#keyTxt').textContent = 'Start listening';
+  $('#sigtxt').textContent = 'Mic off';
+  $('#tapehint').textContent = 'Your keying is inked here as you send.';
+  updateLiveStats();
+  if (silent) return;
+  const marks = L.marks.slice();
+  if (marks.length < 4) { toast('Nothing to score yet. Send a few letters first.'); return; }
+  finishSession(marks, 'live', { pitch: Math.round(L.freq), snr: Math.round(20 * Math.log10(Math.max(1, L.det.snr))) });
+}
+
+function renderCopy(fresh) {
+  if (!L.dec) return;
+  const parts = L.dec.out.map(o => o.space ? ' ' : '<span class="q-' + o.q + '">' + fmtTok(o.tok) + '</span>');
+  if (L.dec.cur) parts.push('<span class="muted">' + codeStr(L.dec.cur.els.map(e => e.t).join('')) + '</span>');
+  $('#copy').innerHTML = parts.join('');
+  if (!isFree()) {
+    const tgt = E.tokenize(drillText).filter(t => t !== ' ').length;
+    $('#progbar').style.width = Math.min(100, 100 * L.dec.charCount() / Math.max(1, tgt)) + '%';
+  }
+  if (fresh) updateLiveStats();
+}
+
+// ------------------------------------------------------------ tape drawing
+function drawTape() {
+  const c = $('#tape'); if (!c || c.offsetParent === null) return;
+  const W = c.clientWidth, H = c.clientHeight, dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const inked = !!(L.det && (L.marks.length || L.det.on || L.det.pending));
+  const hint = $('#tapehint'); if (hint.hidden !== inked) hint.hidden = inked;
+  if (!L.det || !inked) return;
+  const now = L.det.t, u = L.dec ? L.dec.unit() : 0.067;
+  const span = Math.max(2.2, 46 * u), x0 = 14, x1 = W - 14;
+  const X = t => x1 - (now - t) / span * (x1 - x0);
+  // unit ruler
+  g.strokeStyle = COLORS.line; g.lineWidth = 1;
+  for (let k = 0; k < 200; k++) { const xx = X(now - k * u); if (xx < x0) break; g.beginPath(); g.moveTo(xx, H - 14); g.lineTo(xx, H - (k % 5 ? 18 : 24)); g.stroke(); }
+  const y = 66, h = 20;
+  g.fillStyle = COLORS.ink;
+  const bar = (a, b) => { const xa = Math.max(x0, X(a)), xb = Math.min(x1, X(b)); if (xb <= xa) return; const r = Math.min(5, (xb - xa) / 2); g.beginPath(); g.roundRect ? g.roundRect(xa, y, xb - xa, h, r) : g.rect(xa, y, xb - xa, h); g.fill(); };
+  for (let i = L.marks.length - 1; i >= 0; i--) { const m = L.marks[i]; if (m.off < now - span) break; bar(m.on, m.off); }
+  if (L.det.pending) bar(L.det.pending.on, L.det.pending.off);
+  if (L.det.on) bar(L.det.tOn, now);
+  // printed letters above the ink
+  g.font = '600 22px "IBM Plex Mono", ui-monospace, monospace'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  if (L.dec) for (let i = L.dec.out.length - 1; i >= 0; i--) {
+    const o = L.dec.out[i]; if (o.space) continue; if (o.start < now - span) break;
+    g.fillStyle = o.q === 'good' ? COLORS.text : o.q === 'ok' ? COLORS.ok : COLORS.bad;
+    const label = o.tok.startsWith('<') ? o.tok.slice(1, -1) : o.tok;
+    g.fillText(label, Math.max(x0, X(o.start)), 46);
+  }
+  // scale key
+  g.fillStyle = COLORS.muted; g.font = '500 12px Barlow, system-ui, sans-serif'; g.textAlign = 'right';
+  g.fillText('tick = 1 dit (' + Math.round(u * 1000) + ' ms)', x1, H - 30);
+}
+window.addEventListener('resize', () => drawTape());
+
+// ------------------------------------------------------------ recordings + demo
+$('#fileIn').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  if (L.on) stopLive(false, true);
+  toast('Analysing your recording…', 8000);
+  try {
+    const buf = await file.arrayBuffer();
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const ac = new OAC(1, 1, 48000);
+    const audio = await new Promise((res, rej) => { const p = ac.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
+    let x = audio.getChannelData(0);
+    if (audio.numberOfChannels > 1) { const y = audio.getChannelData(1), z = new Float32Array(x.length); for (let i = 0; i < x.length; i++) z[i] = 0.5 * (x[i] + y[i]); x = z; }
+    const cap = 360 * audio.sampleRate; let trimmed = false;
+    if (x.length > cap) { x = x.subarray(0, cap); trimmed = true; }
+    await new Promise(r => setTimeout(r, 30));
+    const out = E.marksFromSamples(x, audio.sampleRate, S.pitch || 600);
+    if (out.pitch && out.pitch.prominence > 12) { S.pitch = Math.round(out.freq); saveSettings(); }
+    if (out.marks.length < 4) { toast('I couldn’t hear any keying in that file. Get the phone closer to the speaker.', 4500); return; }
+    finishSession(out.marks, 'file', { pitch: Math.round(out.freq), snr: Math.round(out.snrDb), trimmed });
+  } catch (err) { console.error(err); toast('That file couldn’t be read. Try an .m4a, .mp3 or .wav recording.', 4500); }
+});
+$('#demoBtn').addEventListener('click', () => {
+  if (L.on) stopLive(false, true);
+  const tokens = E.tokenize(isFree() ? 'CQ CQ DE VK2ABC VK2ABC K' : drillText);
+  const g = E.idealGaps(cfg()), seed = 1 + Math.floor(Math.random() * 1e6);
+  const tm = { wpm: S.wpm, farnsworth: S.farnsworth, effWpm: S.effWpm, charRatio: g.C * 0.78, wordRatio: g.W * 0.8, jitter: 0.07 };
+  if (S.keyType === 'straight') Object.assign(tm, { ditScale: 1.12, dahRatio: 2.7, intraRatio: 0.9, jitter: 0.1 });
+  const marks = E.scheduleMarks(tokens, tm, E.mulberry32(seed));
+  const x = E.renderTone(marks, { freq: S.pitch || 600, noiseDb: -48, seed });
+  const out = E.marksFromSamples(x, 48000);
+  finishSession(out.marks, 'demo', { pitch: Math.round(out.freq), demoText: isFree() ? tokens.join('') : null });
+});
+
+// ------------------------------------------------------------ sessions + results
+function packMarks(marks) { const t0 = marks.length ? marks[0].on : 0, a = []; for (const m of marks) a.push(Math.round((m.on - t0) * 10000), Math.round((m.off - t0) * 10000)); return a; }
+function unpackMarks(a) { const out = []; for (let i = 0; i + 1 < a.length; i += 2) out.push({ on: a[i] / 10000, off: a[i + 1] / 10000 }); return out; }
+function finishSession(marks, source, meta) {
+  meta = meta || {};
+  const conf = cfg();
+  const tokens = isFree() ? null : E.tokenize(drillText);
+  const r = E.analyse(marks, conf, tokens);
+  if (!r.ok) { toast(r.reason === 'few' ? 'Not enough sending to score. Send at least a few letters.' : 'That session was too long to score in one go.', 4000); return; }
+  const st = r.stats;
+  const sess = {
+    id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(), v: 1, source,
+    mode: r.mode, drill: S.drill, keyType: S.keyType, wpmTarget: S.wpm, farnsworth: !!S.farnsworth, effWpmTarget: S.effWpm,
+    target: r.target, copied: r.copied, overall: r.overall, grade: r.grade, scores: r.scores,
+    stats: { wpm: st.wpm, effWpm: st.effWpm, dahDit: st.dahDit, weight: st.weight, charR: st.charR, wordR: st.wordR, cvEl: st.cvEl, cvCg: st.cvCg, drift: st.drift, duration: st.duration },
+    idealC: r.idealC, idealW: r.idealW, merges: r.merges, focus: r.feedback.focus ? r.feedback.focus.key : null,
+    letters: r.chars.length, acc: r.mode === 'drill' ? r.acc : r.clean, pitch: meta.pitch || null, snr: meta.snr || null,
+    marks: packMarks(r.marks)
+  };
+  if (source !== 'demo') { sessions.unshift(sess); Store.saveSession(sess); }
+  current = { r, sess };
+  showResults(r, sess, { demo: source === 'demo', trimmed: meta.trimmed });
+}
+function openSession(sess) {
+  if (!sess.marks || !sess.marks.length) { toast('Older session: only the summary was kept.'); return; }
+  const conf = { wpm: sess.wpmTarget, keyType: sess.keyType, farnsworth: sess.farnsworth, effWpm: sess.effWpmTarget };
+  const r = E.analyse(unpackMarks(sess.marks), conf, sess.target ? E.tokenize(sess.target) : null);
+  if (!r.ok) return;
+  current = { r, sess };
+  showResults(r, sess, { history: true });
+}
+const TICK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>';
+function showResults(r, sess, o) {
+  o = o || {};
+  show('results'); window.scrollTo(0, 0); $('#toast').classList.remove('show');
+  const sc = r.overall, C = 2 * Math.PI * 54;
+  $('#ring').innerHTML = `<circle cx="66" cy="66" r="54" fill="none" stroke="${COLORS.line}" stroke-width="12"/>
+    <circle cx="66" cy="66" r="54" fill="none" stroke="${COLORS.brass}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * sc / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)"/>
+    <text x="66" y="76" text-anchor="middle" font-family="Barlow, system-ui, sans-serif" font-weight="700" font-size="40" fill="${COLORS.text}">${sc}</text>`;
+  $('#ring').setAttribute('aria-label', 'Score ' + sc + ' out of 100');
+  $('#grade').textContent = r.grade;
+  const st = r.stats, mins = Math.floor(st.duration / 60), secs = Math.round(st.duration % 60);
+  $('#resMeta').textContent = `${Math.round(st.wpm)} WPM · ${r.chars.length} letters · ${mins}:${String(secs).padStart(2, '0')}` + (o.history ? ' · ' + dateStr(sess.ts) : '');
+  const badge = $('#resBadge');
+  badge.hidden = !(o.demo || o.trimmed || o.history);
+  badge.textContent = o.demo ? 'Demo, made-up sending, not saved' : o.trimmed ? 'First 6 minutes scored' : 'Saved session';
+  const fb = r.feedback;
+  const wins = fb.wins.length ? fb.wins : fb.best ? [fb.best] : [];
+  $('#wins').innerHTML = wins.map(w => `<li>${TICK}<span>${esc(fb.wins.length ? w.msg : 'Your strongest area: ' + w.label.toLowerCase() + '. ' + w.msg)}</span></li>`).join('');
+  const f = fb.focus, fe = $('#focus');
+  if (f) {
+    fe.hidden = false;
+    const label = { spacing: 'Practise spacing', rhythm: 'Practise rhythm', words: 'Practise word gaps', steady: 'Practise steady runs', retry: 'Try it again' }[f.drill] || 'Practise this';
+    fe.innerHTML = `<div class="lab">Next focus: ${esc(f.label)}</div><p>${esc(f.msg)}${f.tip ? ' ' + esc(f.tip) : ''}</p><button class="btn primary" id="practiseFocus">${esc(label)}</button>`;
+    $('#practiseFocus').onclick = () => {
+      if (f.drill === 'retry') { againSame(); return; }
+      S.drill = f.drill === 'words' ? 'words' : f.drill; saveSettings(); newDrill(); clearLiveCopy(); show('practice');
+    };
+  } else { fe.hidden = false; fe.innerHTML = `<div class="lab">Next step</div><p>Everything is in the green. Nudge your speed up 2 WPM, or try a harder drill.</p>`; }
+  $('#metrics').innerHTML = fb.list.map(m => `<div class="metric"><div class="top"><span class="name">${esc(m.label)}</span><span class="val">${esc(m.value)} <small>aim ${esc(m.ideal)}</small></span></div>
+    <div class="bar"><i style="width:${m.score}%;background:${colorOf(m.score)}"></i></div>
+    <p>${esc(m.msg)}</p>${m.tip && m.score < 88 ? `<p class="tip">${esc(m.tip)}</p>` : ''}</div>`).join('');
+  // letters
+  $('#ltHead').textContent = r.mode === 'drill' ? 'Letter by letter' : 'What you sent, letter by letter';
+  const words = []; let wcur = [];
+  r.chars.forEach((c, i) => { if (c.space && wcur.length) { words.push(wcur); wcur = []; } wcur.push(i); });
+  if (wcur.length) words.push(wcur);
+  $('#letters').innerHTML = words.map(w => '<span class="word">' + w.map(i => { const c = r.chars[i];
+    return `<button class="lt ${c.q === 'good' ? '' : c.q}" data-i="${i}" aria-pressed="false" aria-label="${esc(c.label.replace(/[<>]/g, ''))} ${c.q}">${fmtTok(c.label)}<i></i></button>`; }).join('') + '</span>').join('');
+  $$('#letters .lt').forEach(b => b.addEventListener('click', () => showDetail(r, +b.dataset.i, b)));
+  $('#detail').hidden = true;
+  $('#heardWrap').hidden = r.mode !== 'drill';
+  $('#heard').innerHTML = r.copiedTokens.map(t => t === ' ' ? ' ' : fmtTok(t)).join('');
+  $('#again').hidden = r.mode !== 'drill';
+}
+function showDetail(r, i, btn) {
+  $$('#letters .lt').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  const c = r.chars[i], d = $('#detail'); d.hidden = false;
+  const exp = c.expected || (c.heard ? E.codeOf(c.heard) : '') || '';
+  const you = c.items.map(it => it.t).join('');
+  let head = `<b style="font-size:20px">${fmtTok(c.label)}</b> <span class="muted">${codeStr(exp)}</span>`;
+  if (c.err) head += c.items.length ? ` · you keyed <b>${codeStr(you)}</b>${c.heard && c.heard !== '*' ? ' (' + fmtTok(c.heard) + ')' : ' (not a letter)'}` : ' · missed';
+  // ideal and actual strips on one scale
+  const idealSeg = []; for (let k = 0; k < exp.length; k++) { if (k) idealSeg.push(['g', 1]); idealSeg.push(['m', exp[k] === '.' ? 1 : 3]); }
+  const youSeg = []; c.items.forEach((it, k) => { if (k) youSeg.push(['g', it.gap]); youSeg.push(['m', it.d]); });
+  const gb = c.gapBefore && c.gapBefore.type === 'char' ? c.gapBefore : null;
+  const pre = gb ? gb.r : 0, preI = gb ? gb.ideal : 0;
+  const total = Math.max(preI + idealSeg.reduce((s, x) => s + x[1], 0), pre + youSeg.reduce((s, x) => s + x[1], 0), 1);
+  const strip = (segs, lead) => { let x = 0, h = ''; if (lead) { h += `<b class="g" style="left:0;width:${(lead / total * 100).toFixed(2)}%"></b>`; x = lead; } for (const [k, v] of segs) { if (k === 'm') h += `<b style="left:${(x / total * 100).toFixed(2)}%;width:${Math.max(0.8, v / total * 100).toFixed(2)}%"></b>`; x += v; } return h; };
+  let nums = '';
+  if (c.items.length) {
+    const dits = c.items.filter(it => it.t === '.').map(it => f1(it.d)), dahs = c.items.filter(it => it.t === '-').map(it => f1(it.d)), gs = c.items.filter(it => it.gap != null).map(it => f1(it.gap));
+    nums = [dits.length ? 'dits ' + dits.join(', ') : '', dahs.length ? 'dahs ' + dahs.join(', ') : '', gs.length ? 'inner gaps ' + gs.join(', ') : ''].filter(Boolean).join(' · ') + ' <span class="muted">(in dits)</span>';
+  }
+  if (gb) nums += `<br>Letter gap before: <b>${f1(gb.r)}</b> dits <span class="muted">(aim ${f1(gb.ideal).replace(/\.0$/, '')})</span>`;
+  d.innerHTML = `<div>${head}</div>
+    <div class="mtape"><span class="small muted">Ideal</span><div class="strip">${strip(idealSeg, preI)}</div></div>
+    ${c.items.length ? `<div class="mtape"><span class="small muted">You</span><div class="strip">${strip(youSeg, pre)}</div></div>` : ''}
+    <div class="nums">${nums || ''}</div>
+    ${gb ? '<p class="small muted" style="margin:6px 0 0">Dashed box = the gap before the letter.</p>' : ''}`;
+}
+function againSame() {
+  if (current && current.r.target) { S.drill = current.sess.drill || S.drill; drillText = current.r.target; renderDrill(); }
+  clearLiveCopy(); show('practice');
+}
+$('#again').addEventListener('click', againSame);
+$('#nextDrill').addEventListener('click', () => { newDrill(); clearLiveCopy(); show('practice'); });
+
+// ------------------------------------------------------------ progress
+function realSessions() { return sessions.filter(s => s.source !== 'demo'); }
+function streak(list) {
+  const days = new Set(list.map(s => dayKey(s.ts)));
+  let n = 0; const d = new Date();
+  if (!days.has(dayKey(d.getTime()))) d.setDate(d.getDate() - 1);
+  while (days.has(dayKey(d.getTime()))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const HABIT = {
+  letters: s => { const v = avg(s, x => x.stats.charR), c = avg(s, x => x.idealC); return v < c ? `your letter gaps run short (about ${f1(v)} dits, aim ${f1(c).replace(/\.0$/, '')}). That's why letters like E T can copy as A. Pause a full beat after each letter.` : `your letter gaps run long (about ${f1(v)} dits). Tighten them as letters become automatic.`; },
+  words: s => { const v = avg(s, x => x.stats.wordR), w = avg(s, x => x.idealW); return v < w ? `your words blur together (word gaps about ${f1(v)} dits, aim ${f1(w).replace(/\.0$/, '')}). Leave a clear breath between words.` : `your word gaps are long. That's fine while learning.`; },
+  rhythm: s => { const v = avg(s, x => x.stats.dahDit); return v < 3 ? `your dahs run short (about ${f1(v)}× a dit, aim 3×). Hold each dah a little longer.` : v > 3.3 ? `your dahs run long (about ${f1(v)}× a dit). Lift off a touch sooner.` : `the balance between your tones and the gaps inside letters is off. Make the dits and the gaps the same length.`; },
+  steady: () => `your timing wobbles from letter to letter. Slow down a little and aim for an even, relaxed rhythm.`,
+  acc: () => `letters keep coming out wrong. Drop your speed by 2 WPM and get them clean first.`
+};
+function avg(list, fn) { const v = list.map(fn).filter(x => typeof x === 'number' && isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN; }
+function habitWatch(list) {
+  const last = list.slice(0, 5); if (last.length < 3) return null;
+  const counts = {};
+  for (const s of last) {
+    let wk = null, w = 101;
+    for (const k of ['letters', 'words', 'rhythm', 'steady', 'acc']) { const v = s.scores && s.scores[k]; if (v != null && v < w) { w = v; wk = k; } }
+    if (wk && w < 85) counts[wk] = (counts[wk] || 0) + 1;
+  }
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  if (!top || top[1] < 3) return null;
+  return { key: top[0], times: top[1], of: last.length, text: HABIT[top[0]](last.filter(s => s.scores && s.scores[top[0]] != null)) };
+}
+function levelUp(list) {
+  const last = list.slice(0, 3); if (last.length < 3) return null;
+  if (!last.every(s => s.keyType === S.keyType && s.overall >= 88 && (s.mode !== 'drill' || (s.scores.acc || 0) >= 95))) return null;
+  const w = Math.round(avg(last, s => s.stats.wpm));
+  if (!isFinite(w)) return null;
+  if (S.drill === 'koch' && S.koch < 40) return { kind: 'koch', text: `Three sessions in a row at 88+ on Koch lesson ${S.koch}. You're ready for the next character.`, apply: () => { S.koch++; saveSettings(); newDrill(); } };
+  const to = Math.min(40, w + 2);
+  return { kind: 'wpm', text: S.keyType === 'paddle' ? `Three sessions in a row at 88+ around ${w} WPM. Turn the 7300's key speed up to ${to} WPM and keep it clean.` : `Three sessions in a row at 88+ around ${w} WPM. Try sending at ${to} WPM.`, apply: () => { S.wpm = to; saveSettings(); } };
+}
+function renderProgress() {
+  const list = realSessions();
+  const best = list.reduce((m, s) => Math.max(m, s.overall || 0), 0);
+  const mins = Math.round(list.reduce((m, s) => m + (s.stats && s.stats.duration || 0), 0) / 60);
+  const recent = list.slice(0, 5);
+  $('#tiles').innerHTML = [
+    [list.length, 'sessions'], [best || '–', 'best score'], [streak(list) + (streak(list) === 1 ? ' day' : ' days'), 'streak'], [recent.length ? Math.round(avg(recent, s => s.overall)) : '–', 'last 5 average']
+  ].map(([v, l]) => `<div class="tile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  const h = habitWatch(list), he = $('#habit');
+  he.hidden = !h;
+  if (h) he.innerHTML = `<div class="lab">Pattern spotted (${h.times} of your last ${h.of} sessions)</div><p style="margin:4px 0 0">${esc(h.text.charAt(0).toUpperCase() + h.text.slice(1))}</p>`;
+  const lu = levelUp(list), le = $('#levelup');
+  le.hidden = !lu;
+  if (lu) { le.innerHTML = `<b>Level up.</b> ${esc(lu.text)} <div class="row" style="margin-top:8px"><button class="btn primary" id="luBtn">${lu.kind === 'koch' ? 'Next lesson' : 'Set target to ' + Math.min(40, Math.round(avg(list.slice(0, 3), s => s.stats.wpm)) + 2) + ' WPM'}</button></div>`; $('#luBtn').onclick = () => { lu.apply(); toast('Done. Good luck!'); renderProgress(); }; }
+  const hist = $('#hist');
+  hist.innerHTML = list.length ? list.slice(0, 60).map((s, i) => `<li><button data-i="${i}"><span><b>${esc(DRILL_NAMES[s.drill] || s.drill)}</b> · ${Math.round(s.stats.wpm)} WPM<br><span class="small muted">${esc(dateStr(s.ts))}${s.source === 'file' ? ' · recording' : ''} · ${esc(s.grade || '')}</span></span><span class="sc" style="color:${colorOf(s.overall)}">${s.overall}</span></button></li>`).join('')
+    : '<li class="empty">No sessions yet. Your first score will show up here.</li>';
+  $$('#hist button').forEach(b => b.addEventListener('click', () => openSession(list[+b.dataset.i])));
+  $('#storeNote').textContent = Store.kind === 'claude' ? 'Sessions are saved to your Claude account, so Claude can read them when you ask for coaching.' : IN_CLAUDE ? 'Sessions are saved in this browser only.' : 'Sessions are saved on this phone. Export a backup now and then.';
+  $('#exportBtn').textContent = IN_CLAUDE ? 'Copy backup' : 'Export backup';
+  drawChart();
+}
+function drawChart() {
+  const svg = $('#chart'); if (!svg || svg.getBoundingClientRect().width === 0) return;
+  const W = svg.clientWidth, H = svg.clientHeight;
+  const data = realSessions().slice(0, 30).reverse();
+  const FONT = 'font-family="Barlow, system-ui, sans-serif"';
+  if (data.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${COLORS.muted}" ${FONT} font-size="15">Your score line appears after two sessions.</text>`; return; }
+  const pl = 44, pr = 60, pt = 12, sb = Math.round(H * 0.64), wt = sb + 26, wb = H - 10;
+  const lo = Math.max(0, Math.floor((Math.min(...data.map(s => s.overall)) - 8) / 10) * 10);
+  const X = i => pl + i * (W - pl - pr) / (data.length - 1), Y = v => pt + (100 - v) * (sb - pt) / (100 - lo);
+  const ws = data.map(s => s.stats.wpm).filter(Number.isFinite);
+  const wmin = Math.floor(Math.min(...ws)) - 1, wmax = Math.ceil(Math.max(...ws)) + 1;
+  const YW = v => wt + (wmax - v) * (wb - wt) / Math.max(1, wmax - wmin);
+  let h = '';
+  for (const g of [lo, Math.round((lo + 100) / 20) * 10, 100]) h += `<line x1="${pl}" x2="${W - pr}" y1="${Y(g)}" y2="${Y(g)}" stroke="${COLORS.line}"/><text x="${pl - 8}" y="${Y(g) + 4}" text-anchor="end" font-size="12" fill="${COLORS.muted}" ${FONT}>${g}</text>`;
+  h += `<line x1="${pl}" x2="${W - pr}" y1="${wb}" y2="${wb}" stroke="${COLORS.line}"/><text x="${pl - 8}" y="${(wt + wb) / 2 + 4}" text-anchor="end" font-size="12" fill="${COLORS.muted}" ${FONT}>WPM</text>`;
+  const wp = data.map((s, i) => Number.isFinite(s.stats.wpm) ? `${X(i).toFixed(1)},${YW(s.stats.wpm).toFixed(1)}` : null).filter(Boolean).join(' ');
+  h += `<polyline points="${wp}" fill="none" stroke="${COLORS.ink2}" stroke-width="2" stroke-linejoin="round"/>`;
+  h += `<polyline points="${data.map((s, i) => `${X(i).toFixed(1)},${Y(s.overall).toFixed(1)}`).join(' ')}" fill="none" stroke="${COLORS.ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  data.forEach((s, i) => { h += `<circle cx="${X(i).toFixed(1)}" cy="${Y(s.overall).toFixed(1)}" r="4.5" fill="${s.overall >= 88 ? COLORS.good : s.overall >= 70 ? COLORS.ok : COLORS.bad}"/>`; });
+  const last = data[data.length - 1], lx = X(data.length - 1) + 9;
+  h += `<text x="${lx}" y="${Y(last.overall) + 5}" font-size="14" font-weight="700" fill="${COLORS.text}" ${FONT}>${last.overall}</text>`;
+  if (Number.isFinite(last.stats.wpm)) h += `<text x="${lx}" y="${YW(last.stats.wpm) + 4}" font-size="13" fill="${COLORS.ink2}" ${FONT}>${Math.round(last.stats.wpm)} WPM</text>`;
+  svg.innerHTML = h;
+}
+const chartRO = new ResizeObserver(() => { if (!$('#v-progress').hidden) drawChart(); });
+chartRO.observe($('#chart'));
+
+function summaryText() {
+  const list = realSessions().slice(0, 12);
+  const lines = [`CW Coach: my last ${list.length} sessions (${S.keyType === 'straight' ? 'straight key' : 'paddles/keyer'}, target ${S.wpm} WPM)`];
+  for (const s of list) {
+    const st = s.stats || {};
+    lines.push(`${new Date(s.ts).toISOString().slice(0, 10)} ${DRILL_NAMES[s.drill] || s.drill}: score ${s.overall}, ${Math.round(st.wpm)} WPM, letter gaps ${f1(st.charR)}/${f1(s.idealC)}, word gaps ${f1(st.wordR)}/${f1(s.idealW)}, dah:dit ${f1(st.dahDit)}, ${s.mode === 'drill' ? 'accuracy' : 'clean'} ${Math.round((s.acc || 0) * 100)}%${s.focus ? ', focus ' + s.focus : ''}`);
+  }
+  const h = habitWatch(realSessions()); if (h) lines.push('Pattern: ' + h.text);
+  return lines.join('\n');
+}
+async function copyText(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); } catch (e) { toast('Copy was blocked here.'); } }
+$('#copySum').addEventListener('click', () => copyText(summaryText(), 'Summary copied. Paste it into a chat with Claude.'));
+$('#exportBtn').addEventListener('click', () => {
+  const data = JSON.stringify({ app: 'cw-coach', v: 1, exported: new Date().toISOString(), settings: S, sessions: realSessions() });
+  if (IN_CLAUDE) { copyText(data, 'Backup copied to the clipboard.'); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = 'cw-coach-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+$('#importIn').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || data.app !== 'cw-coach' || !Array.isArray(data.sessions)) throw new Error('bad');
+    const have = new Set(sessions.map(s => s.id)); let n = 0;
+    for (const raw of data.sessions) { const s = sanitizeSession(raw); if (!s || have.has(s.id)) continue; have.add(s.id); sessions.push(s); n++; if (Store.kind === 'claude') await Store.saveSession(s); }
+    sessions.sort((a, b) => b.ts - a.ts);
+    if (Store.kind !== 'claude') local.set('cwc.sessions', sessions.slice(0, 400).map(clean));
+    toast(n ? `Imported ${n} session${n === 1 ? '' : 's'}.` : 'Nothing new in that backup.');
+    renderProgress();
+  } catch (err) { toast('That file isn’t a CW Coach backup.'); }
+});
+
+// ------------------------------------------------------------ setup
+function saveSettings() { Store.saveSettings(Object.assign({}, S)); }
+function renderSetup() {
+  $$('#keySeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === S.keyType)));
+  $('#keyHelp').textContent = S.keyType === 'paddle' ? 'Your keyer shapes each dit and dah, so scoring focuses on your letter and word spacing, steadiness and accuracy.' : 'Scoring judges your dit and dah lengths, your spacing and your steadiness. All of it comes from your hand.';
+  $('#wpm').value = S.wpm; $('#wpmOut').textContent = S.wpm;
+  $('#farn').checked = !!S.farnsworth; $('#farnRow').hidden = !S.farnsworth;
+  $('#eff').max = Math.max(3, S.wpm - 1); if (S.effWpm >= S.wpm) S.effWpm = Math.max(3, S.wpm - 5);
+  $('#eff').value = S.effWpm; $('#effOut').textContent = S.effWpm;
+  $('#groups').value = S.groups; $('#autoStop').value = String(S.autoStop);
+  $('#koch').value = S.koch; $('#kochOut').textContent = S.koch;
+  $('#kochSet').innerHTML = 'Characters: ' + E.KOCH.slice(0, S.koch + 1).map(fmtTok).join(' ');
+  $('#call').value = S.call; $('#opname').value = S.name; $('#qth').value = S.qth; $('#rig').value = S.rig; $('#custom').value = S.custom;
+  $('#pitchTxt').textContent = S.pitch ? S.pitch + ' Hz, found automatically' : 'Not found yet. It locks on when you first send.';
+  $('#liveCard').hidden = !IN_CLAUDE;
+  $('#golive').hidden = !IN_CLAUDE;
+}
+$$('#keySeg button').forEach(b => b.addEventListener('click', () => { S.keyType = b.dataset.k; saveSettings(); renderSetup(); }));
+$('#wpm').addEventListener('input', e => { S.wpm = +e.target.value; renderSetup(); saveSettings(); });
+$('#farn').addEventListener('change', e => { S.farnsworth = e.target.checked; renderSetup(); saveSettings(); });
+$('#eff').addEventListener('input', e => { S.effWpm = +e.target.value; $('#effOut').textContent = S.effWpm; saveSettings(); });
+$('#groups').addEventListener('change', e => { S.groups = Math.max(2, Math.min(12, Math.round(+e.target.value || 5))); e.target.value = S.groups; saveSettings(); newDrill(); });
+$('#autoStop').addEventListener('change', e => { S.autoStop = +e.target.value; saveSettings(); });
+$('#koch').addEventListener('input', e => { S.koch = +e.target.value; renderSetup(); saveSettings(); if (S.drill === 'koch') newDrill(); });
+for (const [id, key] of [['call', 'call'], ['opname', 'name'], ['qth', 'qth'], ['rig', 'rig']]) $('#' + id).addEventListener('input', e => { S[key] = e.target.value.toUpperCase().replace(/[^A-Z0-9/ ]/g, '').slice(0, 16); saveSettings(); });
+$('#custom').addEventListener('input', e => { S.custom = e.target.value.slice(0, 400); saveSettings(); if (S.drill === 'custom') { drillText = S.custom.toUpperCase(); renderDrill(); } });
+$('#retune').addEventListener('click', () => { S.pitch = 0; saveSettings(); renderSetup(); toast('Pitch cleared. It will lock on when you next send.'); });
+$('#goLiveLink').addEventListener('click', e => { e.preventDefault(); show('setup'); setTimeout(() => $('#golive').scrollIntoView({ behavior: 'smooth' }), 50); });
+$('#resetBtn').addEventListener('click', () => { $('#resetConfirm').hidden = false; });
+$('#resetNo').addEventListener('click', () => { $('#resetConfirm').hidden = true; });
+$('#resetYes').addEventListener('click', async () => { const all = realSessions(); sessions = []; await Store.deleteAll(all); $('#resetConfirm').hidden = true; toast('All sessions deleted.'); });
+
+// ------------------------------------------------------------ boot
+function applyTheme() { readColors(); drawTape(); if (!$('#v-progress').hidden) drawChart(); }
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) {}
+readColors();
+if (IN_CLAUDE) { $('#claudeNote').hidden = false; $('#keyBtn').hidden = true; $('#fileBtn').classList.add('primary'); $('.tape').hidden = true; $('#copy').hidden = true; $('.livestats').hidden = true; }
+newDrill();
+updateLiveStats();
+show('practice');
+Store.init().then(async ok => {
+  if (!ok) { renderSetup(); return; }
+  const timer = setTimeout(() => toast('Your saved sessions are taking a while to load…'), 10000);
+  try {
+    const d = await Store.load();
+    clearTimeout(timer);
+    if (d.settings) { S = sanitizeSettings(d.settings); Store._last = JSON.stringify(S); }
+    sessions = cleanList(d.sessions);
+    newDrill();
+    if (!$('#v-progress').hidden) renderProgress();
+  } catch (e) { clearTimeout(timer); console.warn(e); toast('Saved sessions couldn’t be loaded right now.'); }
+});
+// test hook (harmless in production)
+window.__cwc = { L, get S() { return S; }, get sessions() { return sessions; }, get drillText() { return drillText; }, setDrill(t) { drillText = t; renderDrill(); }, finishSession };
+}
+</script>
+</body>
+</html>
