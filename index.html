@@ -71,6 +71,15 @@ textarea{min-height:80px;resize:vertical}
 .key .dot{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.9}
 .alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .alt .btn{justify-content:center}
+.inter{margin:12px 0 4px}
+.istatus{font-size:22px;line-height:1.2;font-weight:700}
+.ichips{color:var(--muted);font-size:14px;margin-top:2px}
+.itrans{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.itrans li{padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font:600 17px/1.45 "IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.itrans li.you{background:var(--bg)}
+.itrans .who{font:700 13px Barlow,system-ui,sans-serif;color:var(--muted);margin-right:8px}
+.itrans li.tip{font:500 15px/1.4 Barlow,system-ui,sans-serif;color:var(--brass);background:none;border-style:dashed}
+.itrans .yes{color:var(--good)}.itrans .no{color:var(--bad)}
 .notice{border-left:4px solid var(--tinta2);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
 .notice ol{margin:6px 0 0;padding-left:20px}
 .notice li{margin:3px 0}
@@ -170,12 +179,15 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em;overflow
         <option value="steady">Steady runs</option>
         <option value="custom">My own text</option>
         <option value="free">Free sending (no target)</option>
+        <option value="echo">Echo trainer</option>
+        <option value="partner">QSO partner</option>
       </select>
       <button class="btn" id="newDrill" aria-label="New drill text">New</button>
       <button class="btn" id="hear" aria-label="Hear the drill">Hear it</button>
     </div>
     <div class="target" id="target"></div>
     <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+    <div class="inter" id="inter" hidden><div class="istatus" id="istatus"></div><div class="ichips" id="ichips"></div><ol class="itrans" id="itrans"></ol></div>
     <div class="tape"><canvas id="tape"></canvas><div class="hint" id="tapehint">Your keying is inked here as you send.</div></div>
     <div class="copy" id="copy" aria-live="polite"></div>
     <div class="livestats"><span>Speed <b id="lsWpm">–</b></span><span>Pitch <b id="lsPitch">–</b></span><span>Signal <b id="lsSnr">–</b></span></div>
@@ -260,7 +272,15 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em;overflow
       <div class="range"><input type="range" id="koch" min="1" max="40" step="1"><output id="kochOut"></output></div>
       <p class="small muted" style="margin:0" id="kochSet"></p>
     </div>
-    <h3>QSO drill details</h3>
+    <h3>Echo trainer and QSO partner</h3>
+    <div class="grid2">
+      <div class="field"><label for="echoPool">Echo plays</label>
+        <select id="echoPool"><option value="words">Ham words</option><option value="calls">Callsigns</option><option value="letters">3 letters</option><option value="koch">Koch set</option></select></div>
+      <div class="field"><label for="echoCount">Echo rounds</label><input type="number" id="echoCount" min="5" max="30" inputmode="numeric"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="showBot"> Show the other station's text while it sends</label>
+    <p class="small muted" style="margin:2px 0 0">Off is better copy practice. The text appears after they finish either way.</p>
+    <h3>QSO details</h3>
     <div class="grid2">
       <div class="field"><label for="call">Callsign</label><input type="text" id="call" autocomplete="off" autocapitalize="characters" placeholder="e.g. VK2XYZ"></div>
       <div class="field"><label for="opname">Name</label><input type="text" id="opname" autocomplete="off" autocapitalize="characters" placeholder="e.g. BOB"></div>
@@ -268,8 +288,15 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em;overflow
       <div class="field"><label for="rig">Rig</label><input type="text" id="rig" autocomplete="off" autocapitalize="characters" placeholder="e.g. IC7300"></div>
     </div>
     <div class="field"><label for="custom">My own text</label><textarea id="custom" autocapitalize="characters" spellcheck="false"></textarea></div>
-    <div class="field"><span class="lab">Pitch</span>
-      <div class="row"><span id="pitchTxt" class="muted"></span><button class="btn" id="retune">Re-detect</button></div>
+    <div class="field"><span class="lab">Sidetone pitch</span>
+      <div class="seg" id="pitchSeg"><button data-p="auto">Auto-detect</button><button data-p="fixed">Set it myself</button></div>
+      <div id="pitchAuto" class="row" style="margin-top:8px"><span id="pitchTxt" class="muted"></span><button class="btn" id="retune">Re-detect</button></div>
+      <div id="pitchFixed" style="margin-top:8px"><div class="range"><input type="range" id="fixedPitch" min="300" max="1200" step="10" aria-label="Pitch in hertz"><output id="fixedOut"></output></div>
+        <p class="small muted" style="margin:2px 0 0">Match the 7300's CW pitch. The app then ignores every other tone.</p></div>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="lockSpeed"> Lock decoding to my target speed</label>
+      <p class="small muted" style="margin:2px 0 0">Best with a keyer: set the target speed above to the 7300's key speed. Scoring still measures your real timing.</p>
     </div>
 
     <h3 id="golive">Go live on your phone</h3>
@@ -433,6 +460,7 @@ class KeyDetector {
     this.t = 0; this.on = false; this.tOn = 0; this.lastT = 0; this.lastV = 0;
     this.pending = null; this.plateau = []; this.under = 0; this.idle = 0; this.lastMarkEnd = -1;
     this.level = 0; this.purity = 0;
+    this.maxOn = o.maxOn || 2.5; this.onStuck = o.onStuck || function () {}; this.settle = o.settle == null ? 0.3 : o.settle;
   }
   interp(thr, v, t) {
     const v0 = this.lastV, t0 = this.lastT;
@@ -443,6 +471,12 @@ class KeyDetector {
     const t = (this.t += this.dt);
     const pur = vb / (vr + 1e-12);
     this.level = vb; this.purity = pur;
+    if (t < this.settle) { this.noise += 0.05 * (vb - this.noise); this.lastT = t; this.lastV = vb; return; }
+    if (this.muted) { // the app itself is sending: hear nothing
+      this.on = false; this.plateau = []; this.under = 0; this.lastT = t; this.lastV = vb;
+      if (this.pending && t - this.pending.off > this.minGap) this.flush();
+      return;
+    }
     const tonal = pur > 0.45 && vb > this.noise * 8;
     if (!this.on) {
       // (re)acquire the tone level when a clear tone sits below the current threshold
@@ -468,7 +502,16 @@ class KeyDetector {
           this.peak += 0.3 * (mid[mid.length >> 1] - this.peak);
         }
         this.addMark(this.tOn, tc);
-      } else if (this.plateau.length < 4000) this.plateau.push(vb);
+      } else {
+        if (this.plateau.length < 4000) this.plateau.push(vb);
+        if (t - this.tOn > this.maxOn) {
+          // a "key-down" this long is a steady background tone (hum, carrier, whine): make it the floor and re-acquire
+          const p = sorted(this.plateau);
+          this.noise = Math.max(this.noise, p[p.length >> 1]);
+          this.on = false; this.peak = 0; this.under = 0; this.pending = null; this.plateau = [];
+          this.onStuck();
+        }
+      }
     }
     this.lastT = t; this.lastV = vb;
     if (this.pending && !this.on && t - this.pending.off > this.minGap) this.flush();
@@ -539,9 +582,9 @@ function detectPitch(x, sr) {
 }
 
 // Whole-file path (uploads, demo, tests): samples -> marks.
-function marksFromSamples(x, sr, freqHint) {
-  const pk = detectPitch(x, sr);
-  const freq = pk && pk.prominence > 12 ? pk.freq : (freqHint || 600);
+function marksFromSamples(x, sr, freqHint, fixed) {
+  const pk = fixed ? null : detectPitch(x, sr);
+  const freq = fixed ? freqHint : pk && pk.prominence > 12 ? pk.freq : (freqHint || 600);
   const dsp = new ToneDSP(sr, freq, 64), env = [];
   const CH = 8192;
   for (let i = 0; i < x.length; i += CH) dsp.run(x.subarray ? x.subarray(i, Math.min(x.length, i + CH)) : x.slice(i, i + CH), env);
@@ -569,7 +612,7 @@ class StreamDecoder {
   unit() { return Math.sqrt(this.dit * this.dah / 3); }
   wpm() { return 1.2 / this.unit(); }
   recluster() {
-    if (this.hist.length < 6) return;
+    if (this.cfg.lockSpeed || this.hist.length < 6) return;
     const km = twoMeans(this.hist);
     if (km) { this.dit += 0.5 * (km.dit - this.dit); this.dah += 0.5 * (km.dah - this.dah); }
   }
@@ -589,8 +632,10 @@ class StreamDecoder {
     this.hist.push(d); if (this.hist.length > 24) this.hist.shift();
     this.recluster();
     const t = d > Math.sqrt(this.dit * this.dah) ? '-' : '.';
-    if (t === '.') this.dit += 0.15 * (clamp(d, 0.5 * this.dit, 2 * this.dit) - this.dit);
-    else this.dah += 0.15 * (clamp(d, 0.5 * this.dah, 2 * this.dah) - this.dah);
+    if (!this.cfg.lockSpeed) {
+      if (t === '.') this.dit += 0.15 * (clamp(d, 0.5 * this.dit, 2 * this.dit) - this.dit);
+      else this.dah += 0.15 * (clamp(d, 0.5 * this.dah, 2 * this.dah) - this.dah);
+    }
     this.keepSane();
     if (!this.cur) {
       this.cur = { els: [], gaps: [], gapBefore: this.lastOff === null ? null : m.on - this.lastOff, start: m.on };
@@ -1133,8 +1178,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
-const DEF = { keyType: 'paddle', wpm: 18, farnsworth: false, effWpm: 10, drill: 'words', groups: 5, koch: 2, call: '', name: '', qth: '', rig: '', custom: 'CQ CQ DE VK2ABC K', autoStop: 6, pitch: 0 };
-const DRILL_NAMES = { words: 'Words', qso: 'QSO', calls: 'Callsigns', letters: 'Letters', koch: 'Koch', numbers: 'Numbers', spacing: 'Spacing', rhythm: 'Rhythm', steady: 'Steady', custom: 'Own text', free: 'Free' };
+const DEF = { keyType: 'paddle', wpm: 18, farnsworth: false, effWpm: 10, drill: 'words', groups: 5, koch: 2, call: '', name: '', qth: '', rig: '', custom: 'CQ CQ DE VK2ABC K', autoStop: 6, pitch: 0, pitchMode: 'auto', fixedPitch: 600, lockSpeed: false, echoPool: 'words', echoCount: 10, showBotText: false };
+const DRILL_NAMES = { echo: 'Echo', partner: 'QSO partner', words: 'Words', qso: 'QSO', calls: 'Callsigns', letters: 'Letters', koch: 'Koch', numbers: 'Numbers', spacing: 'Spacing', rhythm: 'Rhythm', steady: 'Steady', custom: 'Own text', free: 'Free' };
 
 // ------------------------------------------------------------ storage
 const local = {
@@ -1196,6 +1241,8 @@ function sanitizeSettings(o) {
   const n = (v, lo, hi, d) => typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d;
   if (o.keyType === 'straight' || o.keyType === 'paddle') s.keyType = o.keyType;
   s.wpm = n(o.wpm, 5, 40, DEF.wpm); s.effWpm = n(o.effWpm, 3, 39, DEF.effWpm); s.groups = n(o.groups, 2, 12, DEF.groups);
+  s.echoPool = ['words', 'calls', 'letters', 'koch'].includes(o.echoPool) ? o.echoPool : 'words'; s.echoCount = n(o.echoCount, 5, 30, 10); s.showBotText = !!o.showBotText;
+  s.pitchMode = o.pitchMode === 'fixed' ? 'fixed' : 'auto'; s.fixedPitch = n(o.fixedPitch, 300, 1200, DEF.fixedPitch); s.lockSpeed = !!o.lockSpeed;
   s.koch = n(o.koch, 1, 40, DEF.koch); s.autoStop = n(o.autoStop, 0, 12, DEF.autoStop); s.pitch = n(o.pitch, 0, 2000, 0); s.farnsworth = !!o.farnsworth;
   if (typeof o.drill === 'string' && DRILL_NAMES[o.drill]) s.drill = o.drill;
   for (const k of ['call', 'name', 'qth', 'rig']) if (typeof o[k] === 'string') s[k] = o[k].toUpperCase().replace(/[^A-Z0-9/ ]/g, '').slice(0, 16);
@@ -1213,7 +1260,7 @@ function sanitizeSession(s) {
     target: str(s.target, 2000), copied: str(s.copied, 2000) || '', overall: Math.max(0, Math.min(100, Math.round(num(s.overall) || 0))), grade: str(s.grade, 40) || '',
     scores: { rhythm: num(sc.rhythm), letters: num(sc.letters), words: num(sc.words), steady: num(sc.steady), acc: num(sc.acc) },
     stats: { wpm: num(st.wpm), effWpm: num(st.effWpm), dahDit: num(st.dahDit), weight: num(st.weight), charR: num(st.charR), wordR: num(st.wordR), cvEl: num(st.cvEl), cvCg: num(st.cvCg), drift: num(st.drift), duration: num(st.duration) || 0 },
-    idealC: num(s.idealC) || 3, idealW: num(s.idealW) || 7, merges: num(s.merges) || 0, focus: str(s.focus, 20), letters: num(s.letters) || 0,
+    note: str(s.note, 60), idealC: num(s.idealC) || 3, idealW: num(s.idealW) || 7, merges: num(s.merges) || 0, focus: str(s.focus, 20), letters: num(s.letters) || 0,
     acc: num(s.acc), pitch: num(s.pitch), snr: num(s.snr), marks: Array.isArray(s.marks) ? s.marks.filter(v => typeof v === 'number' && isFinite(v)).slice(0, 20000) : []
   };
 }
@@ -1231,7 +1278,9 @@ function toast(msg, ms) {
 function fmtTok(t) { return t.startsWith('<') ? '<span class="ps">' + esc(t.slice(1, -1)) + '</span>' : esc(t); }
 function codeStr(code) { return String(code || '').replace(/\./g, '·').replace(/-/g, '−'); }
 function isFree() { return S.drill === 'free'; }
-function cfg() { return { wpm: S.wpm, keyType: S.keyType, farnsworth: S.farnsworth, effWpm: S.effWpm }; }
+function cfg() { return { wpm: S.wpm, keyType: S.keyType, farnsworth: S.farnsworth, effWpm: S.effWpm, lockSpeed: S.lockSpeed }; }
+function fixedPitch() { return S.pitchMode === 'fixed'; }
+function curPitch() { return fixedPitch() ? S.fixedPitch : (S.pitch || 600); }
 function f1(x) { return isFinite(x) ? (Math.round(x * 10) / 10).toFixed(1) : '–'; }
 function colorOf(score) { return score >= 88 ? 'var(--good)' : score >= 70 ? 'var(--ok)' : 'var(--bad)'; }
 function dateStr(ts) { const d = new Date(ts); return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
@@ -1252,22 +1301,28 @@ function show(v) {
 $$('.tabs button').forEach(b => b.addEventListener('click', () => { if (L.on && b.dataset.v !== 'practice') stopLive(false, true); show(b.dataset.v); }));
 
 // ------------------------------------------------------------ drill
+function interactive() { return S.drill === 'echo' || S.drill === 'partner'; }
 function newDrill() {
-  drillText = isFree() ? '' : E.makeDrill(S.drill, S);
+  drillText = isFree() || interactive() ? '' : E.makeDrill(S.drill, S);
   renderDrill();
 }
 function renderDrill() {
   $('#drillType').value = S.drill;
   const t = $('#target');
-  if (isFree()) {
+  if (interactive()) {
+    t.className = 'target free';
+    t.textContent = (S.drill === 'echo' ? `I'll play something. Send it back. ${S.echoCount} rounds, two tries each.` : `Call CQ with your callsign and a station answers. Or wait a few seconds and they'll call CQ for you.`) + (IN_CLAUDE ? ' This needs live listening, so use your GitHub version.' : '');
+  } else if (isFree()) {
     t.className = 'target free';
     t.textContent = 'Send anything you like. Letters, words, a QSO. Scoring checks your timing and how cleanly each letter decodes.';
   } else {
     t.className = 'target';
     t.innerHTML = E.tokenize(drillText).map(x => x === ' ' ? ' ' : fmtTok(x)).join('');
   }
-  $('#newDrill').disabled = isFree() || S.drill === 'custom';
-  $('#hear').disabled = isFree();
+  $('#newDrill').disabled = isFree() || interactive() || S.drill === 'custom';
+  $('#hear').disabled = isFree() || interactive();
+  $('.prog').hidden = isFree() || interactive();
+  if (!L.on) $('#inter').hidden = true;
   $('#progbar').style.width = '0';
 }
 $('#drillType').addEventListener('change', e => { S.drill = e.target.value; saveSettings(); newDrill(); clearLiveCopy(); });
@@ -1284,7 +1339,7 @@ $('#hear').addEventListener('click', async () => {
     const marks = E.scheduleMarks(E.tokenize(drillText), { wpm: S.wpm, farnsworth: S.farnsworth, effWpm: S.effWpm, lead: 0.15 });
     if (!marks.length) return;
     const osc = ctx.createOscillator(), g = ctx.createGain();
-    osc.frequency.value = S.pitch || 600; g.gain.value = 0; osc.connect(g); g.connect(ctx.destination);
+    osc.frequency.value = curPitch(); g.gain.value = 0; osc.connect(g); g.connect(ctx.destination);
     const t0 = ctx.currentTime + 0.05;
     for (const m of marks) { g.gain.setTargetAtTime(0.28, t0 + m.on, 0.0015); g.gain.setTargetAtTime(0, t0 + m.off, 0.0015); }
     const end = marks[marks.length - 1].off + 0.25;
@@ -1328,8 +1383,8 @@ async function startLive() {
 }
 async function setupAudio(stream, ctx) {
   try { await ctx.resume(); } catch (e) {}
-  Object.assign(L, { ctx, stream, sr: ctx.sampleRate, marks: [], freq: S.pitch || 600, locked: !!S.pitch, lockCount: 0, lockFreq: 0 });
-  L.det = new E.KeyDetector({ blockDur: 64 / L.sr, onMark });
+  Object.assign(L, { ctx, stream, sr: ctx.sampleRate, marks: [], freq: curPitch(), locked: fixedPitch() || !!S.pitch, lockCount: 0, lockFreq: 0, stuckAt: 0 });
+  L.det = new E.KeyDetector({ blockDur: 64 / L.sr, onMark, onStuck });
   L.dec = newDecoder();
   const src = ctx.createMediaStreamSource(stream);
   const an = ctx.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = 0.2; src.connect(an);
@@ -1350,7 +1405,7 @@ async function setupAudio(stream, ctx) {
   const mute = ctx.createGain(); mute.gain.value = 0;
   src.connect(node); node.connect(mute); mute.connect(ctx.destination);
   Object.assign(L, { src, an, node, mute, on: true });
-  L.tune = setInterval(autoTune, 250);
+  L.tune = setInterval(fixedPitch() ? updateLiveStats : autoTune, 250);
   try { L.wake = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch (e) { L.wake = null; }
   $('#keyBtn').classList.add('live'); $('#keyTxt').textContent = 'Stop & score';
   $('#tapehint').textContent = L.locked ? 'Listening. Start sending whenever you’re ready.' : 'Listening. Send a few V’s so I can find your pitch.';
@@ -1358,6 +1413,7 @@ async function setupAudio(stream, ctx) {
   $('#sigtxt').textContent = 'Listening';
   updateLiveStats();
   loop();
+  if (interactive()) iaStart();
 }
 function micHelp(name) {
   const n = $('#micNote'); n.hidden = false;
@@ -1367,11 +1423,16 @@ function micHelp(name) {
   else n.innerHTML = '<b>This browser can’t open the microphone here.</b> Open the app from its https:// address in Chrome or Safari.';
 }
 function onMark(m) { L.marks.push(m); L.dec.addMark(m); }
+function onStuck() {
+  const now = Date.now(); if (now - L.stuckAt < 8000) return; L.stuckAt = now;
+  toast(fixedPitch() ? 'Ignoring a steady background tone. Send away.' : 'Ignoring a steady tone. If it keeps happening, set your pitch in Setup.', 4000);
+}
 function onBlocks(arr) {
   if (!L.on) return;
   const det = L.det;
   for (let k = 0; k + 1 < arr.length; k += 2) det.push(arr[k], arr[k + 1]);
   L.dec.tick(det.t, det.on || !!det.pending);
+  if (interactive()) { iaTick(); return; }
   const last = det.on ? det.t : det.pending ? det.pending.off : det.lastMarkEnd;
   if (S.autoStop > 0 && L.dec.charCount() > 0 && last > 0) {
     const tgt = isFree() ? 0 : E.tokenize(drillText).filter(t => t !== ' ').length;
@@ -1401,7 +1462,7 @@ function retune(f) {
 }
 function tapeHintReady() { $('#tapehint').textContent = 'Locked on. Send when you’re ready.'; }
 function updateLiveStats() {
-  $('#lsPitch').textContent = L.on ? Math.round(L.freq) + ' Hz' + (L.locked ? '' : ' ?') : (S.pitch ? S.pitch + ' Hz' : 'auto');
+  $('#lsPitch').textContent = fixedPitch() ? S.fixedPitch + ' Hz (set)' : L.on ? Math.round(L.freq) + ' Hz' + (L.locked ? '' : ' ?') : (S.pitch ? S.pitch + ' Hz' : 'auto');
   $('#lsWpm').textContent = L.on && L.dec && L.marks.length > 3 ? Math.round(L.dec.wpm()) + ' WPM' : '–';
   if (L.on && L.det && L.det.peak > 0) {
     const db = 20 * Math.log10(Math.max(1, L.det.snr));
@@ -1417,6 +1478,7 @@ function loop() {
 function stopLive(auto, silent) {
   if (!L.on) return;
   L.on = false;
+  clearTimeout(IA.next); clearTimeout(IA.playTimer); IA.phase = 'idle';
   clearInterval(L.tune); cancelAnimationFrame(L.raf);
   try { L.det.finish(); } catch (e) {}
   try { L.src.disconnect(); L.node.disconnect(); L.mute.disconnect(); } catch (e) {}
@@ -1431,7 +1493,12 @@ function stopLive(auto, silent) {
   if (silent) return;
   const marks = L.marks.slice();
   if (marks.length < 4) { toast('Nothing to score yet. Send a few letters first.'); return; }
-  finishSession(marks, 'live', { pitch: Math.round(L.freq), snr: Math.round(20 * Math.log10(Math.max(1, L.det.snr))) });
+  const meta = { pitch: Math.round(L.freq), snr: Math.round(20 * Math.log10(Math.max(1, L.det.snr))) };
+  if (interactive() && IA.lines) {
+    if (S.drill === 'echo') { meta.target = IA.targets.join(' '); meta.note = `First try: ${IA.firstTry} of ${IA.results.length}`; }
+    else { meta.target = null; meta.note = IA.done ? 'QSO complete' : `QSO stopped at step ${IA.stage} of 4`; }
+  }
+  finishSession(marks, 'live', meta);
 }
 
 function renderCopy(fresh) {
@@ -1444,6 +1511,172 @@ function renderCopy(fresh) {
     $('#progbar').style.width = Math.min(100, 100 * L.dec.charCount() / Math.max(1, tgt)) + '%';
   }
   if (fresh) updateLiveStats();
+}
+
+// ------------------------------------------------------------ echo trainer + QSO partner
+const BOT_NAMES = ['BOB', 'JIM', 'SUE', 'ANN', 'TOM', 'PETE', 'KEN', 'LIZ', 'MAX', 'RAY', 'JO', 'DAVE', 'MIKE', 'GARY'];
+const BOT_QTHS = ['SYDNEY', 'PERTH', 'HOBART', 'DARWIN', 'CAIRNS', 'DUBBO', 'ORANGE', 'GEELONG', 'BALLARAT', 'TAMWORTH', 'WAGGA', 'ADELAIDE', 'AUCKLAND', 'NELSON'];
+const BOT_RIGS = ['IC7300', 'FT991A', 'FTDX10', 'K3', 'TS590', 'IC705', 'KX3'];
+const BOT_WX = ['SUNNY', 'CLOUDY', 'RAIN', 'WARM', 'COLD', 'WINDY', 'FINE'];
+const pickA = a => a[Math.floor(Math.random() * a.length)];
+const IA = { phase: 'idle' };
+const isCall = t => /^[A-Z0-9]{3,7}$/.test(t) && /\d/.test(t) && /[A-Z]$/.test(t) && /^([A-Z]{1,2}\d|\d[A-Z])/.test(t) && !/^[1-5]NN$/.test(t);
+function fmtText(s) { return E.tokenize(s).map(t => t === ' ' ? ' ' : fmtTok(t)).join(''); }
+function turnOut() { return L.dec.out.slice(IA.out0); }
+function turnText() { return turnOut().map(o => o.space ? ' ' : o.tok).join('').replace(/\s+/g, ' ').trim(); }
+function beginTurn() { IA.out0 = L.dec.out.length; IA.marks0 = L.marks.length; IA.wait0 = L.det.t; IA.phase = 'listen'; iaRender(); }
+function playMorse(text) {
+  return new Promise(res => {
+    const ctx = L.ctx; if (!ctx || !L.on) { res(); return; }
+    const marks = E.scheduleMarks(E.tokenize(text), { wpm: S.wpm, farnsworth: S.farnsworth, effWpm: S.effWpm, lead: 0.05 });
+    if (!marks.length) { res(); return; }
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.frequency.value = curPitch() + 60; g.gain.value = 0; osc.connect(g); g.connect(ctx.destination);
+    const t0 = ctx.currentTime + 0.08;
+    for (const m of marks) { g.gain.setTargetAtTime(0.3, t0 + m.on, 0.0015); g.gain.setTargetAtTime(0, t0 + m.off, 0.0015); }
+    const end = marks[marks.length - 1].off;
+    L.det.muted = true; IA.osc = osc;
+    try { osc.start(t0); osc.stop(t0 + end + 0.1); } catch (e) {}
+    IA.playTimer = setTimeout(() => { if (L.det) L.det.muted = false; res(); }, (end + 0.08 + 0.4) * 1000);
+  });
+}
+function iaStart() {
+  Object.assign(IA, { lines: [], round: 0, tries: 0, results: [], targets: [], firstTry: 0, phase: 'idle', stage: 0, path: null, done: false, status: '', me: (S.call || '').trim(), theirName: null });
+  $('#inter').hidden = false;
+  if (S.drill === 'echo') { IA.status = 'Get ready…'; IA.next = setTimeout(echoNext, 1200); }
+  else {
+    let call; do { call = E.makeDrill('calls', { groups: 2 }).split(' ')[0]; } while (call === IA.me);
+    IA.bot = { call, name: pickA(BOT_NAMES), qth: pickA(BOT_QTHS), rst: pickA(['559', '569', '579', '589', '599']), rig: pickA(BOT_RIGS), wx: pickA(BOT_WX) };
+    IA.status = 'Your turn: call CQ'; beginTurn();
+    if (!IA.me) IA.lines.push({ who: 'tip', text: 'Tip: add your callsign in Setup, or just send it after DE.' });
+  }
+  iaRender();
+}
+// --- echo
+function echoItem() {
+  switch (S.echoPool) {
+    case 'calls': return E.makeDrill('calls', { groups: 2 }).split(' ')[0];
+    case 'letters': return E.makeDrill('letters', { groups: 1 }).slice(0, 3);
+    case 'koch': return E.tokenize(E.makeDrill('koch', { groups: 1, koch: S.koch })).slice(0, 3).join('');
+    default: return E.makeDrill('words', { groups: 1 }).split(' ')[0];
+  }
+}
+function echoNext() {
+  if (!L.on) return;
+  if (IA.round >= S.echoCount) { IA.status = 'All done. Scoring…'; iaRender(); setTimeout(() => stopLive(true), 700); return; }
+  IA.round++; IA.tries = 0; IA.item = echoItem(); echoPlay();
+}
+async function echoPlay() {
+  IA.phase = 'playing'; IA.status = IA.tries ? 'Once more. Listen…' : 'Listen…'; iaRender();
+  await playMorse(IA.item);
+  if (!L.on) return;
+  IA.status = 'Your turn. Send it back'; beginTurn();
+}
+function echoJudge(heard) {
+  IA.phase = 'judging';
+  const norm = s => s.replace(/\s+/g, '');
+  const ok = !!heard && norm(heard) === norm(IA.item);
+  if (heard) IA.targets.push(IA.item);
+  const qs = turnOut().filter(o => !o.space).map(o => o.q);
+  const final = ok || IA.tries >= 1;
+  IA.lines.push({ who: 'you', text: heard, ok, item: final ? IA.item : null });
+  if (ok) {
+    if (!IA.tries) IA.firstTry++;
+    IA.results.push(true);
+    IA.status = qs.length && qs.every(q => q === 'good') ? 'Correct, with clean timing' : 'Correct';
+    iaRender(); IA.next = setTimeout(echoNext, 1100);
+  } else if (!final) {
+    IA.tries++; IA.status = heard ? 'Not quite. Listen again' : 'Nothing heard. Listen again';
+    iaRender(); IA.next = setTimeout(echoPlay, 1300);
+  } else {
+    IA.results.push(false); IA.status = 'It was ' + IA.item;
+    iaRender(); IA.next = setTimeout(echoNext, 2000);
+  }
+}
+// --- QSO partner
+function stageHint() {
+  const b = IA.bot, me = IA.me || '<your call>';
+  if (IA.stage === 0) return 'Your turn: call CQ';
+  if (IA.stage === 1) return IA.path === 'them' ? 'Answer them: their call DE ' + me + ' K' : 'Send their call DE ' + me + ', then RST, NAME, QTH and KN';
+  if (IA.stage === 2) return IA.path === 'them' ? 'Your report: RST, NAME, QTH, then KN' : 'Chat (rig, weather) and end with KN, or sign off with 73 SK';
+  if (IA.stage === 3) return 'Sign off: 73 and SK';
+  return 'QSO complete. Nice work!';
+}
+function botSay(text) {
+  IA.phase = 'playing'; IA.status = 'They’re sending…';
+  const line = { who: 'them', text, hidden: !S.showBotText }; IA.lines.push(line); iaRender();
+  return playMorse(text).then(() => { line.hidden = false; if (!L.on) return; IA.status = stageHint(); beginTurn(); });
+}
+function botTurn(txt) {
+  const b = IA.bot, toks = txt ? txt.split(' ') : [], tips = [];
+  const after = k => { const i = toks.indexOf(k); return i >= 0 && toks[i + 1] ? toks[i + 1] : null; };
+  if (!IA.me) { const c = toks.find(t => isCall(t) && t !== b.call); if (c) IA.me = c; }
+  const pre = (IA.me ? IA.me + ' ' : '') + 'DE ';
+  const rst = toks.find(t => /^([1-5][1-9][1-9]|[1-5]NN)$/.test(t));
+  const name = after('NAME') || after('OP');
+  let reply;
+  if (IA.stage === 0 && !txt) { IA.path = 'them'; reply = `CQ CQ CQ DE ${b.call} ${b.call} K`; IA.stage = 1; }
+  else if (IA.stage === 0) {
+    if (!toks.includes('CQ')) { IA.lines.push({ who: 'tip', text: 'Start with CQ CQ DE ' + (IA.me || '<your call>') + ' K. Or wait and they’ll call CQ.' }); IA.status = stageHint(); beginTurn(); return; }
+    IA.path = 'you';
+    if (!IA.me) tips.push('Send your callsign after DE so they know who to answer.');
+    reply = `${pre}${b.call} ${b.call} K`; IA.stage = 1;
+  } else if (IA.stage === 1) {
+    if (!toks.includes(b.call)) tips.push(`Start with their call: ${b.call} DE ${IA.me || '<your call>'}. Copying it right is half the QSO.`);
+    if (IA.path === 'them') {
+      reply = `${pre}${b.call} GM TNX FER CALL UR RST ${b.rst} ${b.rst} <BT> NAME ${b.name} ${b.name} QTH ${b.qth} ${b.qth} <BT> HW? ${pre}${b.call} <KN>`; IA.stage = 2;
+    } else {
+      if (!rst) tips.push('Give a signal report, e.g. UR RST 599.');
+      if (!name) tips.push('Send your name: NAME ...');
+      if (!after('QTH')) tips.push('Send your location: QTH ...');
+      IA.theirName = name;
+      reply = `${pre}${b.call} R TNX ${name || 'OM'} UR RST ${b.rst} ${b.rst} <BT> NAME ${b.name} ${b.name} QTH ${b.qth} ${b.qth} <BT> HW? ${pre}${b.call} <KN>`; IA.stage = 2;
+    }
+  } else if (IA.stage === 2) {
+    if (name) IA.theirName = name;
+    if (IA.path === 'them') { if (!rst) tips.push('Give their signal report: UR RST 599.'); if (!name) tips.push('Send your name: NAME ...'); }
+    const nm = IA.theirName || 'OM';
+    if (toks.includes('<SK>') || toks.includes('SK') || toks.includes('73')) { reply = `${pre}${b.call} TNX FER QSO ${nm} 73 GL <SK> E E`; IA.stage = 4; }
+    else { reply = `${pre}${b.call} R FB ${nm} RIG HR ${b.rig} WX ${b.wx} <BT> TNX FER QSO 73 GL ${pre}${b.call} <SK>`; IA.stage = 3; }
+  } else {
+    if (!(toks.includes('73') || toks.includes('<SK>') || toks.includes('SK'))) tips.push('Sign off with 73 and SK next time.');
+    reply = 'E E'; IA.stage = 4;
+  }
+  for (const t of tips) IA.lines.push({ who: 'tip', text: t });
+  botSay(reply).then(() => {
+    if (IA.stage === 4 && L.on) { IA.done = true; IA.phase = 'idle'; IA.status = stageHint(); iaRender(); IA.next = setTimeout(() => stopLive(true), 1600); }
+  });
+}
+function iaTick() {
+  if (IA.phase !== 'listen') return;
+  const det = L.det, t = det.t, busy = det.on || !!det.pending;
+  const lastAct = det.on ? t : det.pending ? det.pending.off : det.lastMarkEnd;
+  const any = L.marks.length > IA.marks0 || busy;
+  const u = L.dec.unit();
+  if (S.drill === 'echo') {
+    if (!any) { if (t - IA.wait0 > 10) echoJudge(''); return; }
+    if (!busy && !L.dec.cur && t - lastAct > Math.max(0.9, 9 * u)) echoJudge(turnText());
+    return;
+  }
+  if (!any) { if (IA.stage === 0 && t - IA.wait0 > 12) { IA.phase = 'judging'; botTurn(''); } return; }
+  const txt = turnText();
+  const gap = /(^|\s)(K|KN|<KN>|BK|<BK>|SK|<SK>|<AR>)$/.test(txt) ? Math.max(0.9, 9 * u) : Math.max(2.5, 18 * u);
+  if (!busy && !L.dec.cur && txt && t - lastAct > gap) {
+    IA.phase = 'judging';
+    IA.lines.push({ who: 'you', text: txt });
+    botTurn(txt);
+  }
+}
+function iaRender() {
+  if (!IA.lines) return;
+  $('#istatus').textContent = IA.status || '';
+  $('#ichips').textContent = S.drill === 'echo' ? (IA.round ? `Round ${IA.round} of ${S.echoCount} · first-try correct ${IA.firstTry}` : '') : `QSO step ${Math.min(4, IA.stage)} of 4`;
+  $('#itrans').innerHTML = IA.lines.slice(-8).map(l => {
+    if (l.who === 'tip') return `<li class="tip">${esc(l.text)}</li>`;
+    if (l.who === 'them') return `<li><span class="who">Them</span>${l.hidden ? '<span class="muted">listen and copy…</span>' : fmtText(l.text)}</li>`;
+    if (S.drill === 'echo') return `<li class="you"><span class="who">You</span>${l.text ? fmtText(l.text) : '<span class="muted">nothing heard</span>'} <span class="${l.ok ? 'yes' : 'no'}">${l.ok ? '✓' : '✗'}</span>${l.item && !l.ok ? ' <span class="muted">it was</span> ' + fmtText(l.item) : ''}</li>`;
+    return `<li class="you"><span class="who">You</span>${fmtText(l.text)}</li>`;
+  }).join('');
 }
 
 // ------------------------------------------------------------ tape drawing
@@ -1497,22 +1730,22 @@ $('#fileIn').addEventListener('change', async e => {
     const cap = 360 * audio.sampleRate; let trimmed = false;
     if (x.length > cap) { x = x.subarray(0, cap); trimmed = true; }
     await new Promise(r => setTimeout(r, 30));
-    const out = E.marksFromSamples(x, audio.sampleRate, S.pitch || 600);
-    if (out.pitch && out.pitch.prominence > 12) { S.pitch = Math.round(out.freq); saveSettings(); }
+    const out = E.marksFromSamples(x, audio.sampleRate, curPitch(), fixedPitch());
+    if (!fixedPitch() && out.pitch && out.pitch.prominence > 12) { S.pitch = Math.round(out.freq); saveSettings(); }
     if (out.marks.length < 4) { toast('I couldn’t hear any keying in that file. Get the phone closer to the speaker.', 4500); return; }
     finishSession(out.marks, 'file', { pitch: Math.round(out.freq), snr: Math.round(out.snrDb), trimmed });
   } catch (err) { console.error(err); toast('That file couldn’t be read. Try an .m4a, .mp3 or .wav recording.', 4500); }
 });
 $('#demoBtn').addEventListener('click', () => {
   if (L.on) stopLive(false, true);
-  const tokens = E.tokenize(isFree() ? 'CQ CQ DE VK2ABC VK2ABC K' : drillText);
+  const tokens = E.tokenize(drillText || 'CQ CQ DE VK2ABC VK2ABC K');
   const g = E.idealGaps(cfg()), seed = 1 + Math.floor(Math.random() * 1e6);
   const tm = { wpm: S.wpm, farnsworth: S.farnsworth, effWpm: S.effWpm, charRatio: g.C * 0.78, wordRatio: g.W * 0.8, jitter: 0.07 };
   if (S.keyType === 'straight') Object.assign(tm, { ditScale: 1.12, dahRatio: 2.7, intraRatio: 0.9, jitter: 0.1 });
   const marks = E.scheduleMarks(tokens, tm, E.mulberry32(seed));
-  const x = E.renderTone(marks, { freq: S.pitch || 600, noiseDb: -48, seed });
+  const x = E.renderTone(marks, { freq: curPitch(), noiseDb: -48, seed });
   const out = E.marksFromSamples(x, 48000);
-  finishSession(out.marks, 'demo', { pitch: Math.round(out.freq), demoText: isFree() ? tokens.join('') : null });
+  finishSession(out.marks, 'demo', { pitch: Math.round(out.freq), target: drillText ? undefined : null });
 });
 
 // ------------------------------------------------------------ sessions + results
@@ -1521,7 +1754,7 @@ function unpackMarks(a) { const out = []; for (let i = 0; i + 1 < a.length; i +=
 function finishSession(marks, source, meta) {
   meta = meta || {};
   const conf = cfg();
-  const tokens = isFree() ? null : E.tokenize(drillText);
+  const tokens = meta.target !== undefined ? (meta.target ? E.tokenize(meta.target) : null) : isFree() ? null : E.tokenize(drillText);
   const r = E.analyse(marks, conf, tokens);
   if (!r.ok) { toast(r.reason === 'few' ? 'Not enough sending to score. Send at least a few letters.' : 'That session was too long to score in one go.', 4000); return; }
   const st = r.stats;
@@ -1531,12 +1764,12 @@ function finishSession(marks, source, meta) {
     target: r.target, copied: r.copied, overall: r.overall, grade: r.grade, scores: r.scores,
     stats: { wpm: st.wpm, effWpm: st.effWpm, dahDit: st.dahDit, weight: st.weight, charR: st.charR, wordR: st.wordR, cvEl: st.cvEl, cvCg: st.cvCg, drift: st.drift, duration: st.duration },
     idealC: r.idealC, idealW: r.idealW, merges: r.merges, focus: r.feedback.focus ? r.feedback.focus.key : null,
-    letters: r.chars.length, acc: r.mode === 'drill' ? r.acc : r.clean, pitch: meta.pitch || null, snr: meta.snr || null,
+    note: meta.note || null, letters: r.chars.length, acc: r.mode === 'drill' ? r.acc : r.clean, pitch: meta.pitch || null, snr: meta.snr || null,
     marks: packMarks(r.marks)
   };
   if (source !== 'demo') { sessions.unshift(sess); Store.saveSession(sess); }
   current = { r, sess };
-  showResults(r, sess, { demo: source === 'demo', trimmed: meta.trimmed });
+  showResults(r, sess, { demo: source === 'demo', trimmed: meta.trimmed, note: meta.note });
 }
 function openSession(sess) {
   if (!sess.marks || !sess.marks.length) { toast('Older session: only the summary was kept.'); return; }
@@ -1559,8 +1792,9 @@ function showResults(r, sess, o) {
   const st = r.stats, mins = Math.floor(st.duration / 60), secs = Math.round(st.duration % 60);
   $('#resMeta').textContent = `${Math.round(st.wpm)} WPM · ${r.chars.length} letters · ${mins}:${String(secs).padStart(2, '0')}` + (o.history ? ' · ' + dateStr(sess.ts) : '');
   const badge = $('#resBadge');
-  badge.hidden = !(o.demo || o.trimmed || o.history);
-  badge.textContent = o.demo ? 'Demo, made-up sending, not saved' : o.trimmed ? 'First 6 minutes scored' : 'Saved session';
+  const note = o.note || (o.history && sess.note);
+  badge.hidden = !(o.demo || o.trimmed || o.history || note);
+  badge.textContent = o.demo ? 'Demo, made-up sending, not saved' : o.trimmed ? 'First 6 minutes scored' : note ? note : 'Saved session';
   const fb = r.feedback;
   const wins = fb.wins.length ? fb.wins : fb.best ? [fb.best] : [];
   $('#wins').innerHTML = wins.map(w => `<li>${TICK}<span>${esc(fb.wins.length ? w.msg : 'Your strongest area: ' + w.label.toLowerCase() + '. ' + w.msg)}</span></li>`).join('');
@@ -1588,7 +1822,7 @@ function showResults(r, sess, o) {
   $('#detail').hidden = true;
   $('#heardWrap').hidden = r.mode !== 'drill';
   $('#heard').innerHTML = r.copiedTokens.map(t => t === ' ' ? ' ' : fmtTok(t)).join('');
-  $('#again').hidden = r.mode !== 'drill';
+  $('#again').hidden = r.mode !== 'drill' || ['echo', 'partner'].includes(sess.drill);
 }
 function showDetail(r, i, btn) {
   $$('#letters .lt').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
@@ -1756,6 +1990,11 @@ function renderSetup() {
   $('#kochSet').innerHTML = 'Characters: ' + E.KOCH.slice(0, S.koch + 1).map(fmtTok).join(' ');
   $('#call').value = S.call; $('#opname').value = S.name; $('#qth').value = S.qth; $('#rig').value = S.rig; $('#custom').value = S.custom;
   $('#pitchTxt').textContent = S.pitch ? S.pitch + ' Hz, found automatically' : 'Not found yet. It locks on when you first send.';
+  $$('#pitchSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === S.pitchMode)));
+  $('#pitchAuto').hidden = fixedPitch(); $('#pitchFixed').hidden = !fixedPitch();
+  $('#fixedPitch').value = S.fixedPitch; $('#fixedOut').textContent = S.fixedPitch;
+  $('#lockSpeed').checked = !!S.lockSpeed;
+  $('#echoPool').value = S.echoPool; $('#echoCount').value = S.echoCount; $('#showBot').checked = !!S.showBotText;
   $('#liveCard').hidden = !IN_CLAUDE;
   $('#golive').hidden = !IN_CLAUDE;
 }
@@ -1768,6 +2007,12 @@ $('#autoStop').addEventListener('change', e => { S.autoStop = +e.target.value; s
 $('#koch').addEventListener('input', e => { S.koch = +e.target.value; renderSetup(); saveSettings(); if (S.drill === 'koch') newDrill(); });
 for (const [id, key] of [['call', 'call'], ['opname', 'name'], ['qth', 'qth'], ['rig', 'rig']]) $('#' + id).addEventListener('input', e => { S[key] = e.target.value.toUpperCase().replace(/[^A-Z0-9/ ]/g, '').slice(0, 16); saveSettings(); });
 $('#custom').addEventListener('input', e => { S.custom = e.target.value.slice(0, 400); saveSettings(); if (S.drill === 'custom') { drillText = S.custom.toUpperCase(); renderDrill(); } });
+$$('#pitchSeg button').forEach(b => b.addEventListener('click', () => { S.pitchMode = b.dataset.p; if (S.pitchMode === 'fixed' && S.pitch) S.fixedPitch = Math.round(S.pitch / 10) * 10; saveSettings(); renderSetup(); updateLiveStats(); }));
+$('#fixedPitch').addEventListener('input', e => { S.fixedPitch = +e.target.value; $('#fixedOut').textContent = S.fixedPitch; saveSettings(); updateLiveStats(); });
+$('#echoPool').addEventListener('change', e => { S.echoPool = e.target.value; saveSettings(); });
+$('#echoCount').addEventListener('change', e => { S.echoCount = Math.max(5, Math.min(30, Math.round(+e.target.value || 10))); e.target.value = S.echoCount; saveSettings(); renderDrill(); });
+$('#showBot').addEventListener('change', e => { S.showBotText = e.target.checked; saveSettings(); });
+$('#lockSpeed').addEventListener('change', e => { S.lockSpeed = e.target.checked; saveSettings(); });
 $('#retune').addEventListener('click', () => { S.pitch = 0; saveSettings(); renderSetup(); toast('Pitch cleared. It will lock on when you next send.'); });
 $('#goLiveLink').addEventListener('click', e => { e.preventDefault(); show('setup'); setTimeout(() => $('#golive').scrollIntoView({ behavior: 'smooth' }), 50); });
 $('#resetBtn').addEventListener('click', () => { $('#resetConfirm').hidden = false; });
@@ -1796,7 +2041,7 @@ Store.init().then(async ok => {
   } catch (e) { clearTimeout(timer); console.warn(e); toast('Saved sessions couldn’t be loaded right now.'); }
 });
 // test hook (harmless in production)
-window.__cwc = { L, get S() { return S; }, get sessions() { return sessions; }, get drillText() { return drillText; }, setDrill(t) { drillText = t; renderDrill(); }, finishSession };
+window.__cwc = { L, IA, feed(text, o) { const sr = L.sr, m = E.scheduleMarks(E.tokenize(text), Object.assign({ wpm: S.wpm, lead: 0.2 }, o || {})); const x = E.renderTone(m, { freq: L.freq, noiseDb: -60, sr, tail: 0.05 }); const d = new E.ToneDSP(sr, L.freq, 64), env = []; d.run(x, env); onBlocks(env); }, get S() { return S; }, get sessions() { return sessions; }, get drillText() { return drillText; }, setDrill(t) { drillText = t; renderDrill(); }, finishSession };
 }
 </script>
 </body>
